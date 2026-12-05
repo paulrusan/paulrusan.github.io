@@ -1,0 +1,87 @@
+<div class="aihow-embed">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 200" width="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="aihowT aihowD">
+    <title id="aihowT">How it works: Discovery, Plan, Build, Support</title>
+    <desc id="aihowD">Four connected steps light up one after another: Discovery, Plan, Build and Support.</desc>
+
+    <line class="aihow-track" x1="90" y1="70" x2="630" y2="70"/>
+    <line class="aihow-fill-line" x1="90" y1="70" x2="630" y2="70"/>
+
+    <circle class="aihow-node aihow-n1" cx="90" cy="70" r="28"/>
+    <text class="aihow-num aihow-t1" x="90" y="77" text-anchor="middle">1</text>
+    <text class="aihow-title" x="90" y="134" text-anchor="middle">Discovery</text>
+    <text class="aihow-sub" x="90" y="154" text-anchor="middle">Find the gaps</text>
+
+    <circle class="aihow-node aihow-n2" cx="270" cy="70" r="28"/>
+    <text class="aihow-num aihow-t2" x="270" y="77" text-anchor="middle">2</text>
+    <text class="aihow-title" x="270" y="134" text-anchor="middle">Plan</text>
+    <text class="aihow-sub" x="270" y="154" text-anchor="middle">Scope the work</text>
+
+    <circle class="aihow-node aihow-n3" cx="450" cy="70" r="28"/>
+    <text class="aihow-num aihow-t3" x="450" y="77" text-anchor="middle">3</text>
+    <text class="aihow-title" x="450" y="134" text-anchor="middle">Build</text>
+    <text class="aihow-sub" x="450" y="154" text-anchor="middle">Implement &amp; connect</text>
+
+    <circle class="aihow-node aihow-n4" cx="630" cy="70" r="28"/>
+    <text class="aihow-num aihow-t4" x="630" y="77" text-anchor="middle">4</text>
+    <text class="aihow-title" x="630" y="134" text-anchor="middle">Support</text>
+    <text class="aihow-sub" x="630" y="154" text-anchor="middle">Adjust &amp; expand</text>
+  </svg>
+</div>
+
+<style is:global>
+  .aihow-embed {
+    position: relative;
+    width: 100%;
+    max-width: 680px;
+    margin: var(--space-8) auto;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-md);
+    padding: var(--space-8) var(--space-4);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .aihow-embed svg { display: block; width: 100%; height: auto; }
+
+  .aihow-embed text {
+    font-family: var(--font-sans);
+  }
+
+  .aihow-track { stroke: var(--color-border-strong); stroke-width: 3; stroke-linecap: round; }
+  .aihow-fill-line {
+    stroke: var(--color-accent); stroke-width: 3; stroke-linecap: round;
+    stroke-dasharray: 540; stroke-dashoffset: 540;
+    animation: aihow-grow 8s linear infinite;
+  }
+  .aihow-node { fill: var(--color-surface); stroke: var(--color-border-strong); stroke-width: 2.5; }
+  .aihow-num { font-size: 20px; font-weight: 800; fill: var(--color-text-primary); }
+  .aihow-title { font-size: 16px; font-weight: 700; fill: var(--color-text-primary); }
+  .aihow-sub { font-size: 12.5px; fill: var(--color-text-secondary); }
+
+  .aihow-n1 { animation: aihow-node1 8s linear infinite; }  .aihow-t1 { animation: aihow-num1 8s linear infinite; }
+  .aihow-n2 { animation: aihow-node2 8s linear infinite; }  .aihow-t2 { animation: aihow-num2 8s linear infinite; }
+  .aihow-n3 { animation: aihow-node3 8s linear infinite; }  .aihow-t3 { animation: aihow-num3 8s linear infinite; }
+  .aihow-n4 { animation: aihow-node4 8s linear infinite; }  .aihow-t4 { animation: aihow-num4 8s linear infinite; }
+
+  @keyframes aihow-grow {
+    0% { stroke-dashoffset: 540; opacity: 1; }
+    75% { stroke-dashoffset: 0; opacity: 1; }
+    92% { stroke-dashoffset: 0; opacity: 1; }
+    100% { stroke-dashoffset: 0; opacity: 0; }
+  }
+  @keyframes aihow-node1 { 0%, 92% { fill: var(--color-accent); stroke: var(--color-accent); } 100% { fill: var(--color-surface); stroke: var(--color-border-strong); } }
+  @keyframes aihow-node2 { 0%, 24% { fill: var(--color-surface); stroke: var(--color-border-strong); } 26%, 92% { fill: var(--color-accent); stroke: var(--color-accent); } 100% { fill: var(--color-surface); stroke: var(--color-border-strong); } }
+  @keyframes aihow-node3 { 0%, 49% { fill: var(--color-surface); stroke: var(--color-border-strong); } 51%, 92% { fill: var(--color-accent); stroke: var(--color-accent); } 100% { fill: var(--color-surface); stroke: var(--color-border-strong); } }
+  @keyframes aihow-node4 { 0%, 74% { fill: var(--color-surface); stroke: var(--color-border-strong); } 76%, 92% { fill: var(--color-accent); stroke: var(--color-accent); } 100% { fill: var(--color-surface); stroke: var(--color-border-strong); } }
+  @keyframes aihow-num1 { 0%, 92% { fill: #fff; } 100% { fill: var(--color-text-primary); } }
+  @keyframes aihow-num2 { 0%, 24% { fill: var(--color-text-primary); } 26%, 92% { fill: #fff; } 100% { fill: var(--color-text-primary); } }
+  @keyframes aihow-num3 { 0%, 49% { fill: var(--color-text-primary); } 51%, 92% { fill: #fff; } 100% { fill: var(--color-text-primary); } }
+  @keyframes aihow-num4 { 0%, 74% { fill: var(--color-text-primary); } 76%, 92% { fill: #fff; } 100% { fill: var(--color-text-primary); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .aihow-fill-line, .aihow-n1, .aihow-n2, .aihow-n3, .aihow-n4, .aihow-t1, .aihow-t2, .aihow-t3, .aihow-t4 { animation: none; }
+    .aihow-fill-line { stroke-dashoffset: 0; }
+    .aihow-node { fill: var(--color-accent); stroke: var(--color-accent); }
+    .aihow-num { fill: #fff; }
+  }
+</style>

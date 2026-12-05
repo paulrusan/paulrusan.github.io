@@ -1,0 +1,93 @@
+<div class="aiconn-embed">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="aiconnT aiconnD">
+    <title id="aiconnT">AI connecting business systems</title>
+    <desc id="aiconnD">A CRM, a spreadsheet, a database and an accounting app send data into a central AI hub and receive synced data back.</desc>
+
+    <path id="aiconnP1" class="aiconn-wire" d="M120,80 C220,80 220,200 320,200"/>
+    <path id="aiconnP2" class="aiconn-wire" d="M520,80 C420,80 420,200 320,200"/>
+    <path id="aiconnP3" class="aiconn-wire" d="M120,320 C220,320 220,200 320,200"/>
+    <path id="aiconnP4" class="aiconn-wire" d="M520,320 C420,320 420,200 320,200"/>
+
+    <g class="aiconn-moving">
+      <circle r="5" fill="var(--color-accent)"><animateMotion dur="2.4s" begin="0s" repeatCount="indefinite"><mpath href="#aiconnP1"/></animateMotion></circle>
+      <circle r="5" fill="var(--color-accent)"><animateMotion dur="2.4s" begin="0.6s" repeatCount="indefinite"><mpath href="#aiconnP2"/></animateMotion></circle>
+      <circle r="5" fill="var(--color-accent)"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite"><mpath href="#aiconnP3"/></animateMotion></circle>
+      <circle r="5" fill="var(--color-accent)"><animateMotion dur="2.4s" begin="1.8s" repeatCount="indefinite"><mpath href="#aiconnP4"/></animateMotion></circle>
+
+      <circle r="4" fill="#1a2e3a" opacity="0.55"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#aiconnP1"/></animateMotion></circle>
+      <circle r="4" fill="#1a2e3a" opacity="0.55"><animateMotion dur="2.4s" begin="1.8s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#aiconnP2"/></animateMotion></circle>
+      <circle r="4" fill="#1a2e3a" opacity="0.55"><animateMotion dur="2.4s" begin="0s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#aiconnP3"/></animateMotion></circle>
+      <circle r="4" fill="#1a2e3a" opacity="0.55"><animateMotion dur="2.4s" begin="0.6s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#aiconnP4"/></animateMotion></circle>
+    </g>
+
+    <circle class="aiconn-moving aiconn-pulse" cx="320" cy="200" r="56" fill="none" stroke="var(--color-accent)" stroke-width="2">
+      <animate attributeName="r" values="56;86" dur="2.4s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.5;0" dur="2.4s" repeatCount="indefinite"/>
+    </circle>
+    <rect x="272" y="152" width="96" height="96" rx="24" fill="#1a2e3a"/>
+    <text class="aiconn-hub-text" x="320" y="211" text-anchor="middle">AI</text>
+
+    <g>
+      <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.3;0.4;0.85;1" dur="4.8s" repeatCount="indefinite"/>
+      <rect x="276" y="262" width="88" height="26" rx="13" fill="#e6f5f7"/>
+      <path class="aiconn-icon" d="M292,275 l4,4 l8,-8"/>
+      <text class="aiconn-badge-text" x="312" y="279">Synced</text>
+    </g>
+
+    <g>
+      <rect class="aiconn-card" x="54" y="54" width="132" height="52" rx="12"/>
+      <circle class="aiconn-icon" cx="80" cy="75" r="5"/>
+      <path class="aiconn-icon" d="M71,90 c2,-6 16,-6 18,0"/>
+      <text class="aiconn-label" x="98" y="85">CRM</text>
+      <circle class="aiconn-status" cx="172" cy="68" r="3.5"><animate attributeName="opacity" values="1;0.25;1" dur="2.4s" begin="0s" repeatCount="indefinite"/></circle>
+    </g>
+
+    <g>
+      <rect class="aiconn-card" x="448" y="54" width="144" height="52" rx="12"/>
+      <rect class="aiconn-icon" x="466" y="70" width="20" height="20" rx="2"/>
+      <path class="aiconn-icon" d="M466,77 h20 M466,83 h20 M473,70 v20"/>
+      <text class="aiconn-label" x="496" y="85">Spreadsheet</text>
+      <circle class="aiconn-status" cx="580" cy="68" r="3.5"><animate attributeName="opacity" values="1;0.25;1" dur="2.4s" begin="0.6s" repeatCount="indefinite"/></circle>
+    </g>
+
+    <g>
+      <rect class="aiconn-card" x="48" y="294" width="144" height="52" rx="12"/>
+      <ellipse class="aiconn-icon" cx="76" cy="311" rx="9" ry="3.5"/>
+      <path class="aiconn-icon" d="M67,311 v15 c0,4.5 18,4.5 18,0 v-15 M67,318.5 c0,4.5 18,4.5 18,0"/>
+      <text class="aiconn-label" x="96" y="325">Database</text>
+      <circle class="aiconn-status" cx="180" cy="308" r="3.5"><animate attributeName="opacity" values="1;0.25;1" dur="2.4s" begin="1.2s" repeatCount="indefinite"/></circle>
+    </g>
+
+    <g>
+      <rect class="aiconn-card" x="446" y="294" width="148" height="52" rx="12"/>
+      <path class="aiconn-icon" d="M466,330 v-8 M473,330 v-14 M480,330 v-19"/>
+      <text class="aiconn-label" x="494" y="325">Accounting</text>
+      <circle class="aiconn-status" cx="582" cy="308" r="3.5"><animate attributeName="opacity" values="1;0.25;1" dur="2.4s" begin="1.8s" repeatCount="indefinite"/></circle>
+    </g>
+  </svg>
+</div>
+
+<style is:global>
+  .aiconn-embed {
+    position: relative;
+    width: 100%;
+    max-width: 560px;
+    margin: var(--space-8) auto;
+  }
+
+  .aiconn-embed svg { display: block; width: 100%; height: auto; }
+
+  .aiconn-embed text { font-family: var(--font-sans); }
+
+  .aiconn-card { fill: var(--color-surface); stroke: var(--color-border-strong); stroke-width: 1.5; }
+  .aiconn-label { font-size: 14px; font-weight: 600; fill: var(--color-text-primary); }
+  .aiconn-icon { fill: none; stroke: var(--color-accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .aiconn-wire { fill: none; stroke: var(--color-border-strong); stroke-width: 2; stroke-dasharray: 4 6; }
+  .aiconn-hub-text { font-size: 30px; font-weight: 800; fill: var(--color-accent); }
+  .aiconn-badge-text { font-size: 12px; font-weight: 600; fill: #1d94a8; }
+  .aiconn-status { fill: var(--color-accent); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .aiconn-moving { display: none; }
+  }
+</style>

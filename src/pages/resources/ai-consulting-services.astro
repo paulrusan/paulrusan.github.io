@@ -1,0 +1,641 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site } from '../../data/site';
+import GfxAIHowItWorks from '../../components/GfxAIHowItWorks.astro';
+import GfxAIConnectedSystems from '../../components/GfxAIConnectedSystems.astro';
+
+const canonicalURL = new URL('/resources/ai-consulting-services', site.url).href;
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "AI Consulting and Implementation That Actually Gets Built",
+  "description": "AI consulting, implementation and database integration from a team that builds real software, including our own accounting platform. Practical AI that gets built.",
+  "author": { "@type": "Organization", "name": "Accountium" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Accountium",
+    "url": site.url,
+    "logo": { "@type": "ImageObject", "url": `${site.url}/images/logo.png` }
+  },
+  "datePublished": "2026-12-04",
+  "dateModified": "2026-12-04",
+  "mainEntityOfPage": { "@type": "WebPage", "@id": canonicalURL }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does an AI consultant do?",
+      "acceptedAnswer": { "@type": "Answer", "text": "An AI consultant helps a business find where AI can save time or improve results, then plans how to put it in place. Our consultants also build and integrate the solution, so you're not left with a plan and no one to carry it out." }
+    },
+    {
+      "@type": "Question",
+      "name": "What's the difference between AI consulting and AI implementation?",
+      "acceptedAnswer": { "@type": "Answer", "text": "AI consulting decides what to do: which processes to improve and which tools to use. AI implementation is doing it: setting up the tools, connecting them to your systems and making sure they work with your data. We handle both." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can you integrate AI with our existing databases and software?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Database integration is a core part of our work. We connect the systems you already use so data flows between them and AI tools can work with it." }
+    },
+    {
+      "@type": "Question",
+      "name": "Do we need technical staff to use what you build?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. We build for the people who use the system every day, and we stay available for support after launch." }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you only work with accounting businesses?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Our background in accounting shapes how carefully we build, but we work with businesses in any industry." }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you work with clients outside your region?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. We're a remote AI consultancy and work with businesses worldwide. Discovery calls, planning and support all happen online, and we build and integrate everything remotely." }
+    },
+    {
+      "@type": "Question",
+      "name": "How is pricing handled?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Every engagement is scoped to the project. After a discovery call, we'll recommend an approach and agree on scope before any work starts." }
+    }
+  ]
+};
+---
+
+<BaseLayout
+  title="AI Consulting & Implementation Services"
+  description="AI consulting, implementation and database integration from a team that builds real software, including our own accounting platform. Practical AI that gets built."
+  canonicalURL={canonicalURL}
+>
+
+  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+
+  <!-- ── Page Hero ─────────────────────────────────────────── -->
+  <section class="b4s2s1 page-hero" aria-label="AI Consulting and Implementation Services">
+    <div class="b4s2s1-inner">
+      <span class="label">AI Services</span>
+      <h1>AI Consulting and Implementation That Actually Gets Built</h1>
+      <p class="hero-sub"><strong>We build apps that run real businesses — including our own.</strong></p>
+      <p class="hero-meta">
+        By <strong>Accountium Team</strong> &nbsp;·&nbsp; Updated <strong>December 2026</strong> &nbsp;·&nbsp; &#9201; <strong>6 min read</strong>
+      </p>
+      <p>
+        Most AI advice ends with a recommendation: a report on where AI could help, a list of tools to try, and
+        then you're on your own to make any of it work.
+      </p>
+      <p>
+        We work differently. Our AI consulting services cover the whole path: finding where AI fits your
+        business, building it, and connecting it to the systems you already run. We're consultants and
+        developers, so the plan and the build come from the same people. As an AI consultancy, we work with
+        clients worldwide, remotely.
+      </p>
+
+      <div class="btn-wrap">
+        <a href="mailto:office@myaccountium.io" class="btn btn-primary">
+          office@myaccountium.io
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Why Builders Divider ──────────────────────────────── -->
+  <section class="b4s2" aria-labelledby="builders-heading">
+    <h2 id="builders-heading">Why Work With Builders, Not Just Advisors</h2>
+    <p>
+      We didn't learn software from a slide deck. We built Accountium, a full cloud accounting platform for
+      bookkeeping, payroll, invoicing and reconciliation, and we run our own accounting practice on it every day.
+    </p>
+  </section>
+
+  <!-- ── Why Builders Content ──────────────────────────────── -->
+  <section class="content-section" aria-label="Why work with builders">
+    <div class="container">
+      <div class="feature-block">
+        <p class="feature-block-body">
+          That matters when you hire an AI consultant. Ideas are easy. Systems that work reliably with real
+          data, real users and real money are the hard part.
+        </p>
+        <div class="callout callout--tip">
+          <strong>We've already done the hard part, for ourselves.</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── AI Implementation Divider ─────────────────────────── -->
+  <section class="b4s2" aria-labelledby="implementation-heading">
+    <h2 id="implementation-heading">AI Implementation</h2>
+    <p>
+      AI implementation is where most projects stall. Picking a tool takes an afternoon. Making it work inside
+      your business takes real engineering.
+    </p>
+  </section>
+
+  <!-- ── AI Implementation Content ─────────────────────────── -->
+  <section class="content-section bg-subtle" aria-label="How we implement AI">
+    <div class="container">
+      <div class="feature-block">
+        <p class="feature-block-body">We take AI from idea to everyday use:</p>
+        <ul class="criteria-list">
+          <li>
+            <strong>Find the right use cases</strong>
+            <p>We look at how work actually moves through your business and pick the tasks where AI saves real time, not the ones that only sound impressive.</p>
+          </li>
+          <li>
+            <strong>Choose the right tools</strong>
+            <p>Off-the-shelf where it fits, custom where it doesn't.</p>
+          </li>
+          <li>
+            <strong>Build it in</strong>
+            <p>AI goes inside your existing workflow, not into one more app your team has to remember to open.</p>
+          </li>
+          <li>
+            <strong>Add checks</strong>
+            <p>Every implementation includes review steps, so the output is accurate before anyone relies on it.</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Automation Divider ────────────────────────────────── -->
+  <section class="b4s2" aria-labelledby="automation-heading">
+    <h2 id="automation-heading">Automation</h2>
+    <p>
+      Repetitive work is the easiest place to start: copying data between systems, preparing reports, sorting
+      documents, sending follow-ups, routing approvals. We automate the routine steps and leave the decisions
+      with your people.
+    </p>
+  </section>
+
+  <!-- ── Automation Content ────────────────────────────────── -->
+  <section class="content-section" aria-label="Automation that holds up">
+    <div class="container">
+      <div class="feature-block">
+        <div class="callout callout--tip">
+          <strong>Automation is only worth it if the results are right.</strong>
+          We come from accounting, where a wrong number costs real money, so every automation we build can be
+          traced, checked and corrected.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Database Integration Divider ──────────────────────── -->
+  <section class="b4s2" aria-labelledby="database-heading">
+    <h2 id="database-heading">Database Integration</h2>
+    <p>
+      Most businesses keep their data in too many places: a CRM, spreadsheets, an inventory system, an
+      accounting platform, and an older database nobody wants to touch. When those systems don't talk to each
+      other, people copy data by hand. And AI can't help with data it can't reach.
+    </p>
+  </section>
+
+  <!-- ── Database Integration Content ──────────────────────── -->
+  <section class="content-section bg-subtle" aria-label="How we connect your systems">
+    <div class="container">
+      <div class="feature-block">
+        <GfxAIConnectedSystems />
+        <p class="feature-block-body">We connect them:</p>
+        <ul class="feature-list">
+          <li>Database-to-database integration</li>
+          <li>API connections between your apps</li>
+          <li>Clean, organized data for AI tools</li>
+          <li>Reporting from one source of truth</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Custom AI Solutions Divider ───────────────────────── -->
+  <section class="b4s2" aria-labelledby="custom-heading">
+    <h2 id="custom-heading">Custom AI Solutions</h2>
+    <p>
+      When no off-the-shelf tool fits, we build one. Custom AI solutions can be as focused as an internal
+      assistant that answers questions from your company's documents, or as complete as a full application built
+      around how your business works.
+    </p>
+  </section>
+
+  <!-- ── Custom AI Solutions Content ───────────────────────── -->
+  <section class="content-section" aria-label="How we build custom AI">
+    <div class="container">
+      <div class="feature-block">
+        <p class="feature-block-body">
+          We build the way we built Accountium: clean, simple to use, and made for the people who use it every
+          day.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── How It Works Divider ──────────────────────────────── -->
+  <section class="b4s2" aria-labelledby="works-heading">
+    <h2 id="works-heading">How It Works</h2>
+    <p>Four steps from first conversation to ongoing support.</p>
+  </section>
+
+  <!-- ── How It Works Content ──────────────────────────────── -->
+  <section class="content-section bg-subtle" aria-label="Our four-step process">
+    <div class="container">
+      <div class="feature-block">
+        <GfxAIHowItWorks />
+        <ul class="criteria-list">
+          <li>
+            <strong>1. Discovery call</strong>
+            <p>We talk about your business, your systems and where time is being lost.</p>
+          </li>
+          <li>
+            <strong>2. Assessment and plan</strong>
+            <p>We map your processes and recommend what to tackle first, with a clear scope.</p>
+          </li>
+          <li>
+            <strong>3. Build and integrate</strong>
+            <p>We implement, connect and test everything with your real data.</p>
+          </li>
+          <li>
+            <strong>4. Ongoing support</strong>
+            <p>We stay on to adjust, fix and expand as your business changes.</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Who We Work With Divider ──────────────────────────── -->
+  <section class="b4s2" aria-labelledby="who-heading">
+    <h2 id="who-heading">Who We Work With</h2>
+    <p>Businesses that want practical AI without the overhead of building it alone.</p>
+  </section>
+
+  <!-- ── Who We Work With Content ──────────────────────────── -->
+  <section class="content-section" aria-label="Who we work with">
+    <div class="container">
+      <div class="feature-block">
+        <ul class="criteria-list">
+          <li>
+            <strong>Small and medium-sized businesses</strong>
+            <p>Want practical AI without hiring an in-house technical team.</p>
+          </li>
+          <li>
+            <strong>Accounting and finance teams</strong>
+            <p>Want to automate data-heavy work without risking the accuracy of their numbers.</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── To Be Fair Divider ────────────────────────────────── -->
+  <section class="b4s2" aria-labelledby="fair-heading">
+    <h2 id="fair-heading">To Be Fair</h2>
+    <p>AI isn't the answer to every problem, and we'll tell you when it isn't.</p>
+  </section>
+
+  <!-- ── To Be Fair Content ────────────────────────────────── -->
+  <section class="content-section bg-subtle" aria-label="Where AI isn't the right fit">
+    <div class="container">
+      <div class="feature-block">
+        <p class="feature-block-body">
+          If a process already works well, or only happens a few times a year, automating it may cost more than
+          it saves, and we'll tell you that.
+        </p>
+        <p class="feature-block-body">
+          We're also not a research lab. If you need a new AI model trained from scratch, a specialized machine
+          learning firm is a better fit. Our strength is practical AI built into everyday work.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FAQ Divider ───────────────────────────────────────── -->
+  <section class="b4s2" aria-labelledby="faq-heading">
+    <h2 id="faq-heading">Frequently Asked Questions</h2>
+    <p>Common questions from businesses considering AI consulting and implementation.</p>
+  </section>
+
+  <!-- ── FAQ Content ──────────────────────────────────────── -->
+  <section class="content-section" aria-label="FAQ">
+    <div class="container">
+      <div class="feature-block">
+        <ul class="criteria-list">
+          <li>
+            <strong>What does an AI consultant do?</strong>
+            <p>An AI consultant helps a business find where AI can save time or improve results, then plans how to put it in place. Our consultants also build and integrate the solution, so you're not left with a plan and no one to carry it out.</p>
+          </li>
+          <li>
+            <strong>What's the difference between AI consulting and AI implementation?</strong>
+            <p>AI consulting decides what to do: which processes to improve and which tools to use. AI implementation is doing it: setting up the tools, connecting them to your systems and making sure they work with your data. We handle both.</p>
+          </li>
+          <li>
+            <strong>Can you integrate AI with our existing databases and software?</strong>
+            <p>Yes. Database integration is a core part of our work. We connect the systems you already use so data flows between them and AI tools can work with it.</p>
+          </li>
+          <li>
+            <strong>Do we need technical staff to use what you build?</strong>
+            <p>No. We build for the people who use the system every day, and we stay available for support after launch.</p>
+          </li>
+          <li>
+            <strong>Do you only work with accounting businesses?</strong>
+            <p>No. Our background in accounting shapes how carefully we build, but we work with businesses in any industry.</p>
+          </li>
+          <li>
+            <strong>Do you work with clients outside your region?</strong>
+            <p>Yes. We're a remote AI consultancy and work with businesses worldwide. Discovery calls, planning and support all happen online, and we build and integrate everything remotely.</p>
+          </li>
+          <li>
+            <strong>How is pricing handled?</strong>
+            <p>Every engagement is scoped to the project. After a discovery call, we'll recommend an approach and agree on scope before any work starts.</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA Divider ────────────────────────────────────────── -->
+  <section class="b4s2" aria-labelledby="cta-heading">
+    <h2 id="cta-heading">Let's Build Something That Works</h2>
+    <p>Tell us what's slowing your business down. We'll show you where AI can help, and then we'll build it.</p>
+    <div class="btn-wrap">
+      <a href="mailto:office@myaccountium.io" class="btn btn-primary">
+        office@myaccountium.io
+      </a>
+    </div>
+  </section>
+
+  <!-- ── Related Resources Content ─────────────────────────── -->
+  <section class="content-section bg-subtle" aria-label="Related resources">
+    <div class="container">
+      <div class="feature-block">
+        <ul class="criteria-list">
+          <li>
+            <strong><a href="/resources/why-we-built-accountium">Why We Built Accountium</a></strong>
+            <p>No ads, no upsell popups, no add-on tiers. Here's why we built Accountium from scratch instead of putting our business on QuickBooks.</p>
+          </li>
+          <li>
+            <strong><a href="/resources/services">Accounting Services</a></strong>
+            <p>Full-service bookkeeping, payroll, corporate tax, project management, and business consulting — done for you, on the same platform you can log into anytime.</p>
+          </li>
+          <li>
+            <strong><a href="/resources/signs-your-business-outgrew-spreadsheets">5 Signs Your Business Has Outgrown Spreadsheets</a></strong>
+            <p>Still running your books in spreadsheets? Here's how to know when it's time for something built to scale.</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>
+
+<style>
+  .page-hero {
+    padding-top: calc(var(--header-height) + var(--space-16));
+    background:
+      radial-gradient(ellipse 70% 50% at 50% -5%, rgba(8, 145, 178, 0.07) 0%, transparent 60%),
+      var(--color-bg);
+  }
+
+  .page-hero.b4s2s1::before { display: none; }
+
+  .hero-sub {
+    font-size: var(--text-lg) !important;
+    color: var(--color-text-primary) !important;
+  }
+
+  .hero-meta {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-6);
+  }
+
+  .btn-wrap {
+    display: flex;
+    justify-content: center;
+    margin: var(--space-8) 0;
+  }
+
+  .content-section {
+    padding: var(--space-16) 0;
+  }
+
+  .bg-subtle {
+    background: rgba(8, 145, 178, 0.03);
+  }
+
+  .container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 var(--space-8);
+  }
+
+  .feature-block {
+    margin-bottom: var(--space-16);
+  }
+
+  .feature-block:last-child {
+    margin-bottom: 0;
+  }
+
+  .feature-block-body {
+    font-size: var(--text-base);
+    color: var(--color-text-secondary);
+    line-height: 1.8;
+    max-width: 66ch;
+    margin: 0 auto var(--space-6);
+    text-align: center;
+  }
+
+  .feature-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-6);
+    list-style: none;
+    padding: 0;
+    margin: var(--space-6) auto 0;
+    justify-content: center;
+    max-width: 700px;
+  }
+
+  .feature-list li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--color-text-secondary);
+  }
+
+  .feature-list li::before {
+    content: '✓';
+    color: var(--color-accent);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .criteria-list {
+    list-style: none;
+    max-width: 680px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    padding: 0;
+  }
+
+  .criteria-list li {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding-left: var(--space-6);
+    position: relative;
+  }
+
+  .criteria-list li::before {
+    content: "◈";
+    position: absolute;
+    left: 0;
+    top: 2px;
+    font-size: var(--text-xs);
+    color: var(--color-accent);
+  }
+
+  .criteria-list strong {
+    font-size: var(--text-base);
+    font-weight: 600;
+    color: var(--color-text-primary);
+    letter-spacing: -0.01em;
+  }
+
+  .criteria-list p {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  .criteria-list a {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .b4s2 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: var(--space-6);
+    padding: var(--space-16) var(--space-8);
+    position: relative;
+    background: radial-gradient(ellipse at 50% 80%, rgba(8, 145, 178, 0.06) 0%, transparent 50%);
+  }
+
+  .b4s2::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1px;
+    height: var(--space-16);
+    background: linear-gradient(to bottom, transparent, var(--color-accent), transparent);
+  }
+
+  .b4s2 h2 {
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--color-text-primary);
+    margin-bottom: var(--space-4);
+    text-align: center;
+  }
+
+  .b4s2 p {
+    font-size: var(--text-base);
+    color: var(--color-text-secondary);
+    line-height: 1.7;
+    max-width: 58ch;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .b4s2s1 {
+    padding: var(--space-16) var(--space-8);
+    position: relative;
+  }
+
+  .b4s2s1::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1px;
+    height: var(--space-16);
+    background: linear-gradient(to bottom, transparent, var(--color-accent), transparent);
+  }
+
+  .b4s2s1-inner {
+    max-width: 720px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .b4s2s1 .label {
+    display: inline-block;
+    font-size: var(--text-xs);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--color-accent);
+    margin-bottom: var(--space-4);
+    text-align: center;
+  }
+
+  .b4s2s1 h1 {
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    color: var(--color-text-primary);
+    margin-bottom: var(--space-4);
+    text-align: center;
+  }
+
+  .b4s2s1 p {
+    font-size: var(--text-base);
+    color: var(--color-text-secondary);
+    line-height: 1.8;
+    max-width: 66ch;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: var(--space-5);
+    text-align: center;
+  }
+
+  .callout {
+    max-width: 680px;
+    margin: var(--space-8) auto 0;
+    background: var(--color-accent-dim);
+    border-left: 3px solid var(--color-accent);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    padding: var(--space-4) var(--space-5);
+    font-size: var(--text-sm);
+    color: var(--color-text-primary);
+    line-height: 1.65;
+    text-align: left;
+  }
+
+  .callout strong {
+    font-weight: 600;
+    color: var(--color-accent);
+    display: block;
+    margin-bottom: var(--space-1);
+  }
+</style>

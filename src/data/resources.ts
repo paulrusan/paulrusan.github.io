@@ -150,4 +150,14 @@ export const resources: Resource[] = [
     href: '/resources/accounting-software-with-payroll-included',
     icon: '◈',
   },
+  {
+    id: 15,
+    title: 'AI Consulting and Implementation That Actually Gets Built',
+    excerpt: 'We build apps that run real businesses — including our own. AI consulting, implementation, automation and database integration from a team that builds real software.',
+    category: 'Technology',
+    date: 'Dec 4, 2026',
+    readTime: '6 min read',
+    href: '/resources/ai-consulting-services',
+    icon: '✳',
+  },
 ];
