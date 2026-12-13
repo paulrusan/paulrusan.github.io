@@ -4,7 +4,7 @@ import { site } from '../../data/site';
 import GfxAIHowItWorks from '../../components/GfxAIHowItWorks.astro';
 import GfxAIConnectedSystems from '../../components/GfxAIConnectedSystems.astro';
 
-const canonicalURL = new URL('/resources/ai-consulting-services', site.url).href;
+const canonicalURL = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site).href;
 
 const articleSchema = {
   "@context": "https://schema.org",
@@ -374,15 +374,15 @@ const faqSchema = {
       <div class="feature-block">
         <ul class="criteria-list">
           <li>
-            <strong><a href="/resources/why-we-built-accountium">Why We Built Accountium</a></strong>
+            <strong><a href="/resources/why-we-built-accountium/">Why We Built Accountium</a></strong>
             <p>No ads, no upsell popups, no add-on tiers. Here's why we built Accountium from scratch instead of putting our business on QuickBooks.</p>
           </li>
           <li>
-            <strong><a href="/resources/services">Accounting Services</a></strong>
+            <strong><a href="/resources/services/">Accounting Services</a></strong>
             <p>Full-service bookkeeping, payroll, corporate tax, project management, and business consulting — done for you, on the same platform you can log into anytime.</p>
           </li>
           <li>
-            <strong><a href="/resources/signs-your-business-outgrew-spreadsheets">5 Signs Your Business Has Outgrown Spreadsheets</a></strong>
+            <strong><a href="/resources/signs-your-business-outgrew-spreadsheets/">5 Signs Your Business Has Outgrown Spreadsheets</a></strong>
             <p>Still running your books in spreadsheets? Here's how to know when it's time for something built to scale.</p>
           </li>
         </ul>

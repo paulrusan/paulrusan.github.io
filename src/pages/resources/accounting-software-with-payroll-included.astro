@@ -4,7 +4,7 @@ import { site } from '../../data/site';
 import GfxPayrollLine from '../../components/GfxPayrollLine.astro';
 import GfxPayrollInProduct from '../../components/GfxPayrollInProduct.astro';
 
-const canonicalURL = new URL('/resources/accounting-software-with-payroll-included', site.url).href;
+const canonicalURL = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site).href;
 
 const articleSchema = {
   "@context": "https://schema.org",
@@ -298,11 +298,11 @@ const faqSchema = {
       <div class="feature-block">
         <ul class="criteria-list">
           <li>
-            <strong><a href="/resources/accountium-vs-quickbooks">Accountium vs. QuickBooks Online</a></strong>
+            <strong><a href="/resources/accountium-vs-quickbooks/">Accountium vs. QuickBooks Online</a></strong>
             <p>Where the two platforms actually differ, beyond payroll.</p>
           </li>
           <li>
-            <strong><a href="/resources/why-we-built-accountium">Why We Built Accountium</a></strong>
+            <strong><a href="/resources/why-we-built-accountium/">Why We Built Accountium</a></strong>
             <p>No ads, no upsell popups, no add-on tiers — the reasoning behind the model.</p>
           </li>
         </ul>

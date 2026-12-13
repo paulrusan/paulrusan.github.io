@@ -4,6 +4,12 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://accountium.io',
-  integrations: [sitemap()],
+  site: 'https://www.accountium.io',
+  trailingSlash: 'always',
+  build: { format: 'directory' },
+  integrations: [
+    sitemap({
+      filter: (page) => !page.includes('/test/'),
+    }),
+  ],
 });

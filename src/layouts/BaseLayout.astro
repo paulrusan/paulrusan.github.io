@@ -9,24 +9,27 @@ interface Props {
   description?: string;
   ogImage?: string;
   canonicalURL?: string;
+  noindex?: boolean;
 }
 
 const {
   title,
   description = site.description,
   ogImage = site.ogImage,
-  canonicalURL = new URL(Astro.url.pathname, site.url).href,
+  canonicalURL = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site).href,
+  noindex = false,
 } = Astro.props;
 
 const pageTitle = title ? `${title} — ${site.name}` : `${site.name} — ${site.tagline}`;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en-CA">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
 
     <!-- Canonical -->
     <link rel="canonical" href={canonicalURL} />

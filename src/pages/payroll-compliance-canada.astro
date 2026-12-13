@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { site } from '../data/site';
 
-const canonicalURL = new URL('/payroll-compliance-canada', site.url).href;
+const canonicalURL = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site).href;
 ---
 
 <BaseLayout

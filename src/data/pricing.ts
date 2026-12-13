@@ -25,7 +25,7 @@ export const pricingTiers: PricingTier[] = [
       'Email support',
     ],
     cta: 'Start free trial',
-    href: '/contact',
+    href: '/contact/',
   },
   {
     name: 'Growth',
@@ -43,7 +43,7 @@ export const pricingTiers: PricingTier[] = [
       'Priority support',
     ],
     cta: 'Start free trial',
-    href: '/contact',
+    href: '/contact/',
     highlighted: true,
     badge: 'Most popular',
   },
@@ -63,6 +63,6 @@ export const pricingTiers: PricingTier[] = [
       'SLA guarantee',
     ],
     cta: 'Talk to sales',
-    href: '/contact',
+    href: '/contact/',
   },
 ];

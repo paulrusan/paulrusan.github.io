@@ -4,7 +4,7 @@ import { site } from '../../data/site';
 import GfxCleanVsCluttered from '../../components/GfxCleanVsCluttered.astro';
 import GfxOneFileTwoViews from '../../components/GfxOneFileTwoViews.astro';
 
-const canonicalURL = new URL('/resources/why-we-built-accountium', site.url).href;
+const canonicalURL = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site).href;
 
 const articleSchema = {
   "@context": "https://schema.org",
@@ -196,15 +196,15 @@ const articleSchema = {
       <div class="feature-block">
         <ul class="criteria-list">
           <li>
-            <strong><a href="/resources/accountium-vs-quickbooks">Accountium vs. QuickBooks Online</a></strong>
+            <strong><a href="/resources/accountium-vs-quickbooks/">Accountium vs. QuickBooks Online</a></strong>
             <p>Both handle the basics. Here's where they actually differ — payroll, pricing model, and what switching looks like.</p>
           </li>
           <li>
-            <strong><a href="/resources/signs-your-business-outgrew-spreadsheets">5 Signs Your Business Has Outgrown Spreadsheets</a></strong>
+            <strong><a href="/resources/signs-your-business-outgrew-spreadsheets/">5 Signs Your Business Has Outgrown Spreadsheets</a></strong>
             <p>Still running your books in a spreadsheet? Here's how to know when it's time for something built to scale.</p>
           </li>
           <li>
-            <strong><a href="/payroll-compliance-canada">Payroll Compliance in Canada: A 2026 Guide</a></strong>
+            <strong><a href="/payroll-compliance-canada/">Payroll Compliance in Canada: A 2026 Guide</a></strong>
             <p>What every employer needs to know about CPP, EI, and CRA remittances.</p>
           </li>
         </ul>

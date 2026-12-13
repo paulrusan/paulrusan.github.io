@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { site } from '../../data/site';
 
-const canonicalURL = new URL('/resources/accountium-vs-quickbooks', site.url).href;
+const canonicalURL = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site).href;
 
 const articleSchema = {
   "@context": "https://schema.org",
@@ -357,7 +357,7 @@ const faqSchema = {
         </p>
         <div class="callout callout--tip">
           <strong>Want current pricing?</strong>
-          <a href="/contact">Get in touch</a> — no pricing page runaround. We'll give
+          <a href="/contact/">Get in touch</a> — no pricing page runaround. We'll give
           you a straight answer based on your business size.
         </div>
       </div>
@@ -448,7 +448,7 @@ const faqSchema = {
           <strong>Not a self-serve-only process</strong>
           Our team can walk through migration with you directly. If you have a
           complex chart of accounts or multi-entity setup,
-          <a href="/contact">get in touch</a> before you start — we'll map it out first.
+          <a href="/contact/">get in touch</a> before you start — we'll map it out first.
         </div>
       </div>
     </div>
@@ -507,15 +507,15 @@ const faqSchema = {
       <div class="feature-block">
         <ul class="criteria-list">
           <li>
-            <strong><a href="/resources/signs-your-business-outgrew-spreadsheets">5 Signs Your Business Has Outgrown Spreadsheets</a></strong>
+            <strong><a href="/resources/signs-your-business-outgrew-spreadsheets/">5 Signs Your Business Has Outgrown Spreadsheets</a></strong>
             <p>Still running your books in a spreadsheet? Here's how to know when it's time for something built to scale.</p>
           </li>
           <li>
-            <strong><a href="/payroll-compliance-canada">Payroll Compliance in Canada: A 2026 Guide</a></strong>
+            <strong><a href="/payroll-compliance-canada/">Payroll Compliance in Canada: A 2026 Guide</a></strong>
             <p>What every employer needs to know about CPP, EI, and CRA remittances.</p>
           </li>
           <li>
-            <strong><a href="/resources/year-end-bookkeeping-checklist-canada">Year-End Bookkeeping Checklist for Canadian Businesses</a></strong>
+            <strong><a href="/resources/year-end-bookkeeping-checklist-canada/">Year-End Bookkeeping Checklist for Canadian Businesses</a></strong>
             <p>A complete checklist for closing your books accurately and on time.</p>
           </li>
         </ul>

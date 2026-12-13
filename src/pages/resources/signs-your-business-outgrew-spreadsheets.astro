@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { site } from '../../data/site';
 
-const canonicalURL = new URL('/resources/signs-your-business-outgrew-spreadsheets', site.url).href;
+const canonicalURL = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site).href;
 ---
 
 <BaseLayout
@@ -241,8 +241,8 @@ const canonicalURL = new URL('/resources/signs-your-business-outgrew-spreadsheet
         </p>
         <div class="callout callout--tip">
           <strong>Related reading</strong>
-          Our <a href="/payroll-compliance-canada">Payroll Compliance in Canada guide</a> and
-          <a href="/resources/year-end-bookkeeping-checklist-canada">Year-End Bookkeeping Checklist</a>
+          Our <a href="/payroll-compliance-canada/">Payroll Compliance in Canada guide</a> and
+          <a href="/resources/year-end-bookkeeping-checklist-canada/">Year-End Bookkeeping Checklist</a>
           walk through exactly what needs to be in order — and when.
         </div>
       </div>
@@ -478,11 +478,11 @@ const canonicalURL = new URL('/resources/signs-your-business-outgrew-spreadsheet
       <div class="feature-block">
         <ul class="criteria-list">
           <li>
-            <strong><a href="/payroll-compliance-canada">Payroll Compliance in Canada: A 2026 Guide</a></strong>
+            <strong><a href="/payroll-compliance-canada/">Payroll Compliance in Canada: A 2026 Guide</a></strong>
             <p>What every employer needs to know about CPP, EI, and CRA remittances.</p>
           </li>
           <li>
-            <strong><a href="/resources/year-end-bookkeeping-checklist-canada">Year-End Bookkeeping Checklist for Canadian Businesses</a></strong>
+            <strong><a href="/resources/year-end-bookkeeping-checklist-canada/">Year-End Bookkeeping Checklist for Canadian Businesses</a></strong>
             <p>A complete checklist for closing your books accurately and on time.</p>
           </li>
         </ul>

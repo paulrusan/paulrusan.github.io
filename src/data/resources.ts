@@ -17,7 +17,7 @@ export const resources: Resource[] = [
     category: 'Accounting',
     date: 'Jan 15, 2026',
     readTime: '6 min read',
-    href: '/accounting-software',
+    href: '/accounting-software/',
     icon: '◈',
   },
   {
@@ -47,7 +47,7 @@ export const resources: Resource[] = [
     category: 'Technology',
     date: 'Aug 30, 2026',
     readTime: '6 min read',
-    href: '/resources/why-we-built-accountium',
+    href: '/resources/why-we-built-accountium/',
     icon: '⊞',
   },
   {
@@ -77,7 +77,7 @@ export const resources: Resource[] = [
     category: 'Taxation',
     date: 'Feb 12, 2026',
     readTime: '10 min read',
-    href: '/payroll-compliance-canada',
+    href: '/payroll-compliance-canada/',
     icon: '◈',
   },
   {
@@ -97,7 +97,7 @@ export const resources: Resource[] = [
     category: 'Technology',
     date: 'Feb 17, 2026',
     readTime: 'Product update',
-    href: '/accounting-platform',
+    href: '/accounting-platform/',
     icon: '⊞',
   },
   {
@@ -107,7 +107,7 @@ export const resources: Resource[] = [
     category: 'Business',
     date: 'Jul 11, 2026',
     readTime: '8 min read',
-    href: '/resources/signs-your-business-outgrew-spreadsheets',
+    href: '/resources/signs-your-business-outgrew-spreadsheets/',
     icon: '✦',
   },
   {
@@ -117,7 +117,7 @@ export const resources: Resource[] = [
     category: 'Bookkeeping',
     date: 'May 1, 2026',
     readTime: '9 min read',
-    href: '/resources/year-end-bookkeeping-checklist-canada',
+    href: '/resources/year-end-bookkeeping-checklist-canada/',
     icon: '◈',
   },
   {
@@ -127,7 +127,7 @@ export const resources: Resource[] = [
     category: 'Accounting',
     date: 'Jul 26, 2026',
     readTime: '6 min read',
-    href: '/resources/accountium-vs-quickbooks',
+    href: '/resources/accountium-vs-quickbooks/',
     icon: '◈',
   },
   {
@@ -137,7 +137,7 @@ export const resources: Resource[] = [
     category: 'Accounting',
     date: 'Jul 30, 2026',
     readTime: '4 min read',
-    href: '/resources/services',
+    href: '/resources/services/',
     icon: '◈',
   },
   {
@@ -147,7 +147,7 @@ export const resources: Resource[] = [
     category: 'Accounting',
     date: 'Sep 20, 2026',
     readTime: '5 min read',
-    href: '/resources/accounting-software-with-payroll-included',
+    href: '/resources/accounting-software-with-payroll-included/',
     icon: '◈',
   },
   {
@@ -157,7 +157,7 @@ export const resources: Resource[] = [
     category: 'Technology',
     date: 'Dec 4, 2026',
     readTime: '6 min read',
-    href: '/resources/ai-consulting-services',
+    href: '/resources/ai-consulting-services/',
     icon: '✳',
   },
 ];

@@ -5,7 +5,7 @@ import GfxClientLedger from '../../components/GfxClientLedger.astro';
 import GfxProcessFlow from '../../components/GfxProcessFlow.astro';
 import GfxSyncedClientView from '../../components/GfxSyncedClientView.astro';
 
-const canonicalURL = new URL('/resources/services', site.url).href;
+const canonicalURL = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site).href;
 ---
 
 <BaseLayout
@@ -219,15 +219,15 @@ const canonicalURL = new URL('/resources/services', site.url).href;
       <div class="feature-block">
         <ul class="criteria-list">
           <li>
-            <strong><a href="/resources/year-end-bookkeeping-checklist-canada">Year-End Bookkeeping Checklist for Canadian Businesses</a></strong>
+            <strong><a href="/resources/year-end-bookkeeping-checklist-canada/">Year-End Bookkeeping Checklist for Canadian Businesses</a></strong>
             <p>A complete checklist for closing your books accurately and on time.</p>
           </li>
           <li>
-            <strong><a href="/payroll-compliance-canada">Payroll Compliance in Canada: A 2026 Guide</a></strong>
+            <strong><a href="/payroll-compliance-canada/">Payroll Compliance in Canada: A 2026 Guide</a></strong>
             <p>What every employer needs to know about CPP, EI, and CRA remittances.</p>
           </li>
           <li>
-            <strong><a href="/resources/signs-your-business-outgrew-spreadsheets">5 Signs Your Business Has Outgrown Spreadsheets</a></strong>
+            <strong><a href="/resources/signs-your-business-outgrew-spreadsheets/">5 Signs Your Business Has Outgrown Spreadsheets</a></strong>
             <p>How to tell when it's time to hand your books to professionals instead of managing them yourself.</p>
           </li>
         </ul>

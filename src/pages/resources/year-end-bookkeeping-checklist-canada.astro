@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { site } from '../../data/site';
 
-const canonicalURL = new URL('/resources/year-end-bookkeeping-checklist-canada', site.url).href;
+const canonicalURL = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site).href;
 ---
 
 <BaseLayout
@@ -98,7 +98,7 @@ const canonicalURL = new URL('/resources/year-end-bookkeeping-checklist-canada',
           <strong>Accountium Tip</strong>
           Accountium's bank feed and auto-reconciliation tools pull transactions directly from your
           accounts, so your books stay current year-round — not just at year-end.
-          <a href="/features">See how it works &rarr;</a>
+          <a href="/features/">See how it works &rarr;</a>
         </div>
       </div>
 
@@ -173,7 +173,7 @@ const canonicalURL = new URL('/resources/year-end-bookkeeping-checklist-canada',
         <div class="callout callout--tip" style="margin-top: var(--space-6);">
           <strong>Related Guide</strong>
           For a full breakdown of payroll obligations, read:
-          <a href="/payroll-compliance-canada">Payroll Compliance in Canada: A 2026 Guide &rarr;</a>
+          <a href="/payroll-compliance-canada/">Payroll Compliance in Canada: A 2026 Guide &rarr;</a>
         </div>
       </div>
 
