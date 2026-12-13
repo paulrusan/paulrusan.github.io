@@ -28,6 +28,10 @@ const {
   modifiedTime,
 } = Astro.props;
 
+if (import.meta.env.DEV && !title && Astro.url.pathname !== '/') {
+  console.warn(`[SEO] ${Astro.url.pathname} has no page-specific <title> — falling back to the site default.`);
+}
+
 const pageTitle = title ? `${title} — ${site.name}` : `${site.name} — ${site.tagline}`;
 ---
 
