@@ -6,6 +6,17 @@ import GfxAIConnectedSystems from '../../components/GfxAIConnectedSystems.astro'
 
 const canonicalURL = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site).href;
 
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "serviceType": "AI Consulting and Implementation",
+  "name": "Accountium AI Consulting Services",
+  "description": "AI consulting, implementation, automation, and database integration for businesses of any industry.",
+  "provider": { "@type": "Organization", "name": "Accountium", "url": site.url },
+  "areaServed": "Worldwide",
+  "url": canonicalURL
+};
+
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
@@ -75,6 +86,7 @@ const faqSchema = {
   modifiedTime="2026-12-04"
 >
 
+  <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
   <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 

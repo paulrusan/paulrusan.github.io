@@ -3,13 +3,36 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { site } from '../../data/site';
 
 const canonicalURL = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site).href;
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Year-End Bookkeeping Checklist for Canadian Businesses (2026)",
+  "description": "A complete year-end bookkeeping checklist for Canadian businesses — reconciliations, CRA deadlines, payroll, and everything to close your books confidently.",
+  "image": `${site.url}/images/og-image.png`,
+  "author": { "@type": "Organization", "name": "Accountium" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Accountium",
+    "url": site.url,
+    "logo": { "@type": "ImageObject", "url": `${site.url}/images/logo-schema.png` }
+  },
+  "datePublished": "2026-05-01",
+  "dateModified": "2026-05-01",
+  "mainEntityOfPage": { "@type": "WebPage", "@id": canonicalURL }
+};
 ---
 
 <BaseLayout
   title="Year-End Bookkeeping Checklist (2026)"
   description="A complete year-end bookkeeping checklist for Canadian businesses — reconciliations, CRA deadlines, payroll, and everything to close your books confidently."
   canonicalURL={canonicalURL}
+  ogType="article"
+  publishedTime="2026-05-01"
+  modifiedTime="2026-05-01"
 >
+
+  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
 
   <!-- ── Page Hero ─────────────────────────────────────────── -->
   <section class="b4s2s1 page-hero" aria-label="Year-End Bookkeeping Checklist">

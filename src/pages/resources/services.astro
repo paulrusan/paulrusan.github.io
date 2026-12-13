@@ -6,6 +6,17 @@ import GfxProcessFlow from '../../components/GfxProcessFlow.astro';
 import GfxSyncedClientView from '../../components/GfxSyncedClientView.astro';
 
 const canonicalURL = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site).href;
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "serviceType": "Bookkeeping and Accounting Services",
+  "name": "Accountium Accounting Services",
+  "description": "Full-service bookkeeping, payroll, corporate tax, project management, and business consulting, delivered on the Accountium platform.",
+  "provider": { "@type": "Organization", "name": "Accountium", "url": site.url },
+  "areaServed": "CA",
+  "url": canonicalURL
+};
 ---
 
 <BaseLayout
@@ -13,6 +24,8 @@ const canonicalURL = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site
   description="Full-service bookkeeping, payroll, corporate tax, project management, and business consulting — delivered by accountants who use Accountium every day."
   canonicalURL={canonicalURL}
 >
+
+  <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
 
   <!-- ── Page Hero ─────────────────────────────────────────── -->
   <section class="b4s2s1 page-hero" aria-label="Accounting Services">

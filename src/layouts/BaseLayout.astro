@@ -33,6 +33,29 @@ if (import.meta.env.DEV && !title && Astro.url.pathname !== '/') {
 }
 
 const pageTitle = title ? `${title} — ${site.name}` : `${site.name} — ${site.tagline}`;
+
+const pathSegments = Astro.url.pathname.split('/').filter(Boolean);
+const prettify = (seg: string) => seg.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+const breadcrumbItems = pathSegments.map((seg, i) => {
+  const isLast = i === pathSegments.length - 1;
+  return {
+    name: isLast && title ? title : prettify(seg),
+    url: new URL('/' + pathSegments.slice(0, i + 1).join('/') + '/', Astro.site).href,
+  };
+});
+const breadcrumbSchema = pathSegments.length > 0 ? {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": new URL('/', Astro.site).href },
+    ...breadcrumbItems.map((b, i) => ({
+      "@type": "ListItem",
+      "position": i + 2,
+      "name": b.name,
+      "item": b.url,
+    })),
+  ],
+} : null;
 ---
 
 <!doctype html>
@@ -75,25 +98,106 @@ const pageTitle = title ? `${title} — ${site.name}` : `${site.name} — ${site
 
     <title>{pageTitle}</title>
 
-    <!-- JSON-LD: Organization -->
+    <!-- JSON-LD: Organization + WebSite -->
     <script type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": site.name,
-      "url": site.url,
-      "logo": `${site.url}/images/logo-schema.png`,
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "email": site.email,
-        "contactType": "customer support"
-      }
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": `${site.url}/#organization`,
+          "name": site.name,
+          "url": site.url,
+          "logo": { "@type": "ImageObject", "url": `${site.url}/images/logo-schema.png` },
+          "email": site.email,
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "510 W Georgia St #982",
+            "addressLocality": "Vancouver",
+            "addressRegion": "BC",
+            "postalCode": "V6B 0M3",
+            "addressCountry": "CA"
+          },
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "email": site.email,
+            "contactType": "customer support"
+          }
+          // TODO(Paul): add "sameAs": ["https://www.linkedin.com/company/...", ...] once social profiles exist
+        },
+        {
+          "@type": "WebSite",
+          "@id": `${site.url}/#website`,
+          "url": site.url,
+          "name": site.name,
+          "publisher": { "@id": `${site.url}/#organization` }
+        }
+      ]
     })} />
+    {breadcrumbSchema && <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />}
   </head>
   <body>
     <Header />
     <main id="main-content">
+      {pathSegments.length > 1 && (
+        <nav class="visible-breadcrumb" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="/">Home</a></li>
+            {breadcrumbItems.map((b, i) => (
+              <li>
+                {i === breadcrumbItems.length - 1
+                  ? <span aria-current="page">{b.name}</span>
+                  : <a href={b.url}>{b.name}</a>}
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )}
       <slot />
     </main>
     <Footer />
   </body>
 </html>
+
+<style>
+  /* Positioned to float inside the hero section's existing top padding,
+     so it adds no extra document height / doesn't push page content down. */
+  #main-content {
+    position: relative;
+  }
+  .visible-breadcrumb {
+    position: absolute;
+    top: calc(var(--header-height) + 18px);
+    left: var(--space-8);
+    right: var(--space-8);
+    z-index: 5;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  .visible-breadcrumb ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+  }
+  .visible-breadcrumb li:not(:last-child)::after {
+    content: '/';
+    margin-left: var(--space-2);
+    color: var(--color-text-muted);
+  }
+  .visible-breadcrumb a {
+    color: var(--color-text-muted);
+    text-decoration: none;
+  }
+  .visible-breadcrumb a:hover {
+    color: var(--color-accent);
+    text-decoration: underline;
+  }
+  .visible-breadcrumb span[aria-current] {
+    color: var(--color-text-secondary);
+  }
+</style>

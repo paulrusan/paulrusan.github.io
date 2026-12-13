@@ -3,19 +3,45 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { site } from '../data/site';
 
 const canonicalURL = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site).href;
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Payroll Compliance in Canada: A 2026 Guide",
+  "description": "CPP, EI, income tax withholdings — navigating Canadian payroll rules is complex. This guide walks through every employer requirement for 2026.",
+  "image": `${site.url}/images/og-image.png`,
+  "author": { "@type": "Organization", "name": "Accountium" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Accountium",
+    "url": site.url,
+    "logo": { "@type": "ImageObject", "url": `${site.url}/images/logo-schema.png` }
+  },
+  "datePublished": "2026-02-12",
+  "dateModified": "2026-02-12",
+  "mainEntityOfPage": { "@type": "WebPage", "@id": canonicalURL }
+};
 ---
 
 <BaseLayout
   title="Payroll Compliance in Canada: A 2026 Guide"
   description="CPP, EI, income tax withholdings — navigating Canadian payroll rules is complex. This guide walks through every employer requirement for 2026."
   canonicalURL={canonicalURL}
+  ogType="article"
+  publishedTime="2026-02-12"
+  modifiedTime="2026-02-12"
 >
+
+  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
 
   <!-- ── Page Hero ─────────────────────────────────────────── -->
   <section class="b4s2s1 page-hero" aria-label="Payroll Compliance overview">
     <div class="b4s2s1-inner">
       <span class="label">Taxation</span>
       <h1>Payroll Compliance in Canada: A 2026 Guide</h1>
+      <p class="hero-meta">
+        By <strong>Accountium Team</strong> &nbsp;·&nbsp; Updated <strong>February 2026</strong> &nbsp;·&nbsp; &#9201; <strong>10 min read</strong>
+      </p>
       <p>
         CPP, EI, income tax withholdings — navigating Canadian payroll rules is complex.
         This guide walks through every requirement employers must meet in 2026, so you
@@ -408,6 +434,12 @@ const canonicalURL = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site
   }
 
   .page-hero.b4s2s1::before { display: none; }
+
+  .hero-meta {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-6);
+  }
 
   /* ── Button spacing wrapper ─────────────────────────────── */
   .btn-wrap {
