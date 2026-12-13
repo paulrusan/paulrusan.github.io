@@ -16,7 +16,7 @@ const articleSchema = {
     "@type": "Organization",
     "name": "Accountium",
     "url": site.url,
-    "logo": { "@type": "ImageObject", "url": `${site.url}/images/logo.png` }
+    "logo": { "@type": "ImageObject", "url": `${site.url}/images/logo-schema.png` }
   },
   "datePublished": "2026-09-20",
   "dateModified": "2026-09-20",
@@ -50,6 +50,9 @@ const faqSchema = {
   title="Accounting Software With Payroll Included"
   description="Most accounting software treats payroll as an add-on that scales with headcount. Here's what that actually costs — and what 'included' really means."
   canonicalURL={canonicalURL}
+  ogType="article"
+  publishedTime="2026-09-20"
+  modifiedTime="2026-09-20"
 >
 
   <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />

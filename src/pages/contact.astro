@@ -2,8 +2,9 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { site } from '../data/site';
 
-// Replace YOUR_FORM_ID with your actual Formspree form ID
-const FORMSPREE_ID = 'YOUR_FORM_ID';
+// TODO(Paul): create a form at https://formspree.io and set PUBLIC_FORMSPREE_ID
+// in the environment (e.g. a .env file or the GitHub Actions deploy workflow).
+const FORMSPREE_ID = import.meta.env.PUBLIC_FORMSPREE_ID ?? 'YOUR_FORM_ID';
 ---
 
 <BaseLayout
@@ -59,6 +60,15 @@ const FORMSPREE_ID = 'YOUR_FORM_ID';
           novalidate
         >
           <h2 class="form-heading">Send us a message</h2>
+
+          <input
+            type="text"
+            name="_gotcha"
+            tabindex="-1"
+            autocomplete="off"
+            class="hp-field"
+            aria-hidden="true"
+          />
 
           <div class="form-row">
             <div class="field">
@@ -328,6 +338,15 @@ const FORMSPREE_ID = 'YOUR_FORM_ID';
 
   .submit-btn {
     align-self: flex-start;
+  }
+
+  .hp-field {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
   }
 
   .form-success {

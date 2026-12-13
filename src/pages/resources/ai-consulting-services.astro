@@ -16,7 +16,7 @@ const articleSchema = {
     "@type": "Organization",
     "name": "Accountium",
     "url": site.url,
-    "logo": { "@type": "ImageObject", "url": `${site.url}/images/logo.png` }
+    "logo": { "@type": "ImageObject", "url": `${site.url}/images/logo-schema.png` }
   },
   "datePublished": "2026-12-04",
   "dateModified": "2026-12-04",
@@ -68,8 +68,11 @@ const faqSchema = {
 
 <BaseLayout
   title="AI Consulting & Implementation Services"
-  description="AI consulting, implementation and database integration from a team that builds real software, including our own accounting platform. Practical AI that gets built."
+  description="AI consulting, implementation and database integration from a team that builds real software, including our own accounting platform."
   canonicalURL={canonicalURL}
+  ogType="article"
+  publishedTime="2026-12-04"
+  modifiedTime="2026-12-04"
 >
 
   <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />

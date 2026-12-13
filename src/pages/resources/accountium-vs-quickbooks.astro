@@ -14,7 +14,7 @@ const articleSchema = {
     "@type": "Organization",
     "name": "Accountium",
     "url": site.url,
-    "logo": { "@type": "ImageObject", "url": `${site.url}/images/logo.png` }
+    "logo": { "@type": "ImageObject", "url": `${site.url}/images/logo-schema.png` }
   },
   "datePublished": "2026-07-26",
   "dateModified": "2026-07-26",
@@ -58,6 +58,9 @@ const faqSchema = {
   title="Accountium vs. QuickBooks Online — Which Is Right for Your Business?"
   description="Comparing Accountium and QuickBooks Online? See how they stack up on payroll, banking, pricing model, and switching — so you can pick with confidence."
   canonicalURL={canonicalURL}
+  ogType="article"
+  publishedTime="2026-07-26"
+  modifiedTime="2026-07-26"
 >
 
   <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
