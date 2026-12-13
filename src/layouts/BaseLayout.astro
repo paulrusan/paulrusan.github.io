@@ -34,6 +34,13 @@ if (import.meta.env.DEV && !title && Astro.url.pathname !== '/') {
 
 const pageTitle = title ? `${title} — ${site.name}` : `${site.name} — ${site.tagline}`;
 
+// Analytics: opt-in via env vars, never hardcoded.
+// TODO(Paul): choose GA4 or Plausible and set ONE of these in the environment
+// (e.g. GitHub Actions deploy workflow secrets):
+//   PUBLIC_GA_MEASUREMENT_ID=G-XXXXXXX   or   PUBLIC_PLAUSIBLE_DOMAIN=accountium.io
+const gaId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID;
+const plausibleDomain = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN;
+
 const pathSegments = Astro.url.pathname.split('/').filter(Boolean);
 const prettify = (seg: string) => seg.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
 const breadcrumbItems = pathSegments.map((seg, i) => {
@@ -95,6 +102,26 @@ const breadcrumbSchema = pathSegments.length > 0 ? {
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#0891b2" />
+
+    <!-- Analytics (opt-in, see TODO above) -->
+    {plausibleDomain && (
+      <script defer data-domain={plausibleDomain} src="https://plausible.io/js/script.js"></script>
+    )}
+    {gaId && (
+      <>
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>
+        <script define:vars={{ gaId }}>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', gaId);
+        </script>
+      </>
+    )}
 
     <title>{pageTitle}</title>
 
