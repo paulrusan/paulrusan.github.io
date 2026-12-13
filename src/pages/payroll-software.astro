@@ -1,0 +1,891 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+import CTASection from '../components/CTASection.astro';
+
+const canonicalURL = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site).href;
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "serviceType": "Payroll Software",
+  "name": "Accountium Payroll",
+  "description": "Payroll software with employee scheduling, time and attendance with GPS clock-in, overtime rules, CPP/EI/tax remittances, T4s and ROEs, built into the Accountium accounting platform.",
+  "provider": { "@type": "Organization", "name": "Accountium", "url": site.url },
+  "areaServed": "CA",
+  "url": canonicalURL
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can employees clock in from their phone?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. With employee self-tracking turned on, staff clock in and out themselves and get reminder emails before their shift and if they miss a punch. If you prefer, admins can enter the times instead." }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the GPS clock-in work?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A manager sets the address of each work area. When an employee clocks in, Accountium records whether they were at that location and the postal code they clocked in from. You see it on the attendance board before you approve hours." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Accountium calculate CPP, EI and income tax?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Each pay run calculates CPP, EI and income tax for every employee, and the remittance screen totals the employee and employer amounts for the month." }
+    },
+    {
+      "@type": "Question",
+      "name": "How is overtime calculated?",
+      "acceptedAnswer": { "@type": "Answer", "text": "You set daily and weekly overtime thresholds and each employee's overtime rate. With both thresholds on, each week pays whichever gives the employee more overtime." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I produce T4s and ROEs?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. T4 slips can be exported as XML for filing, and Records of Employment can be exported for ROE Web, including amendments to an ROE already filed." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can your team run payroll for us?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Our accounting team can run payroll and keep your books on the same platform, so you can switch between doing it yourself and having it done for you without moving any data." }
+    }
+  ]
+};
+---
+
+<BaseLayout
+  title="Payroll Software"
+  description="Canadian payroll software with scheduling, attendance, GPS clock-in, overtime rules, CPP/EI/tax remittances, T4s and ROEs — built into your accounting."
+  canonicalURL={canonicalURL}
+>
+
+  <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+
+  <!-- ── Hero ──────────────────────────────────────────────── -->
+  <section class="pay-hero" aria-label="Payroll Software">
+    <div class="container pay-hero-inner">
+      <span class="section-label">Payroll Software for Canadian Businesses</span>
+      <h1>Everything payroll<br />from the first shift to the T4</h1>
+      <p class="pay-lead">
+        Set up employees, build schedules, track attendance with GPS clock-in, apply overtime rules, run
+        payroll, file remittances and produce T4s and ROEs — all inside the accounting platform that keeps
+        your books.
+      </p>
+      <div class="pay-hero-ctas">
+        <a href={site.appUrl} class="btn btn-primary" target="_blank" rel="noopener noreferrer">Try Accountium</a>
+        <a href="/contact/" class="btn btn-ghost">Talk to our team</a>
+      </div>
+
+      <nav class="pay-chips" aria-label="Payroll features">
+        <a href="#employees"><span>01</span>Employees</a>
+        <a href="#scheduling"><span>02</span>Scheduling</a>
+        <a href="#attendance"><span>03</span>Attendance &amp; GPS clock-in</a>
+        <a href="#pay-rules"><span>04</span>Overtime &amp; pay rules</a>
+        <a href="#run-payroll"><span>05</span>Run payroll</a>
+        <a href="#remittances"><span>06</span>Remittances</a>
+        <a href="#reports"><span>07</span>History, T4s &amp; ROEs</a>
+      </nav>
+
+      <div class="pay-flow" aria-label="How payroll flows in Accountium">
+        <div><i>Step 1</i><b>Set up staff</b><small>Pay type, rates, period</small></div>
+        <div><i>Step 2</i><b>Schedule</b><small>Shifts by department</small></div>
+        <div><i>Step 3</i><b>Clock in</b><small>Verified by location</small></div>
+        <div><i>Step 4</i><b>Approve</b><small>Flags reviewed</small></div>
+        <div><i>Step 5</i><b>Pay</b><small>CPP, EI &amp; tax calculated</small></div>
+        <div class="pay-flow-last"><i>Step 6</i><b>Remit &amp; file</b><small>Remittances, T4s, ROEs</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 01 Employees ──────────────────────────────────────── -->
+  <section id="employees" class="pay-section">
+    <div class="container">
+      <div class="pay-row">
+        <div class="pay-body">
+          <div class="pay-num">01 &middot; Employees</div>
+          <h2>Employee profiles with pay built in</h2>
+          <p>Each employee's profile holds everything payroll needs, so every pay run starts from the right numbers.</p>
+          <ul class="pay-check-list">
+            <li>Hourly or salaried, paid biweekly, semimonthly or monthly</li>
+            <li>Holiday and overtime rate multipliers per employee</li>
+            <li>Vacation pay percentage with optional accrual</li>
+            <li>Benefits as a flat amount or a % of base pay, plus MSP</li>
+            <li>EI-payable setting, hiring and termination dates</li>
+          </ul>
+        </div>
+        <div class="pay-media pay-media--full">
+          <figure class="pay-shot">
+            <figcaption class="pay-shot-bar"><span></span><span></span><span></span><em>Payroll &rsaquo; Employees</em></figcaption>
+            <img src="/images/payroll/employees.webp" width="960" height="190" loading="lazy" decoding="async"
+                 alt="Employee cards in Accountium showing salaried and hourly employees, their pay period and rate, and active status" />
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 02 Scheduling ─────────────────────────────────────── -->
+  <section id="scheduling" class="pay-section pay-section--alt">
+    <div class="container">
+      <div class="pay-row">
+        <div class="pay-body">
+          <div class="pay-num">02 &middot; Scheduling</div>
+          <h2>Build the week's schedule in minutes</h2>
+          <p>Plan shifts by department, shift type and work location. Accountium warns you about double-booking and overtime before the week even starts.</p>
+          <ul class="pay-check-list">
+            <li>Roster, list and calendar views, one or two weeks at a time</li>
+            <li>Click a day to set the department, employees, start and end time and work area</li>
+            <li>Drag a shift across days to repeat it</li>
+            <li>Shift types with their own rates, such as night or weekend premiums</li>
+            <li>Holidays flagged on the schedule</li>
+            <li>Double-booking and overtime warnings while you plan</li>
+          </ul>
+        </div>
+        <div class="pay-media pay-media--pair">
+          <figure class="pay-shot">
+            <figcaption class="pay-shot-bar"><span></span><span></span><span></span><em>Schedules &middot; Roster</em></figcaption>
+            <img src="/images/payroll/schedule-roster.webp" width="1322" height="422" loading="lazy" decoding="async"
+                 alt="Weekly roster in Accountium with day shifts for three employees, shift and hour totals, and overtime badges" />
+          </figure>
+          <figure class="pay-shot pay-shot--narrow">
+            <figcaption class="pay-shot-bar"><span></span><span></span><span></span><em>Schedule Builder &middot; Edit shift</em></figcaption>
+            <img src="/images/payroll/shift-editor.webp" width="420" height="551" loading="lazy" decoding="async"
+                 alt="Shift editor in Accountium with department, assigned employees, start and end time, and work area" />
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 03 Attendance & GPS ───────────────────────────────── -->
+  <section id="attendance" class="pay-section">
+    <div class="container">
+      <div class="pay-row">
+        <div class="pay-body">
+          <div class="pay-num">03 &middot; Time, Attendance &amp; GPS Clock-In</div>
+          <h2>Know who showed up, when, and where</h2>
+          <p>Employees clock in and out themselves, or an admin enters the times. Each clock-in records whether the employee was at the work location set by the manager, plus the postal code they actually clocked in from.</p>
+          <ul class="pay-check-list">
+            <li>Location check against each work area's address</li>
+            <li>Reminder emails before a shift and after a missed clock-in or clock-out</li>
+            <li>On-time, late and very late shown in colours you set (in minutes)</li>
+            <li>Scheduled vs actual hours for every employee and every day</li>
+            <li>Flags for missing punches, short hours and edited entries</li>
+            <li>Every edit logged with who changed it and when</li>
+          </ul>
+        </div>
+        <div class="pay-media pay-media--stack">
+          <figure class="pay-shot">
+            <figcaption class="pay-shot-bar"><span></span><span></span><span></span><em>Attendance &middot; Daily clock records</em></figcaption>
+            <img src="/images/payroll/clock-records.webp" width="1369" height="425" loading="lazy" decoding="async"
+                 alt="Daily clock-in and clock-out records in Accountium with on-time and missing badges, pay hours, location column and edit history" />
+          </figure>
+          <figure class="pay-shot">
+            <figcaption class="pay-shot-bar"><span></span><span></span><span></span><em>Attendance &middot; Flags</em></figcaption>
+            <img src="/images/payroll/attendance-flags.webp" width="1369" height="275" loading="lazy" decoding="async"
+                 alt="Attendance summary in Accountium flagging missing punches, hours under schedule and edited entries before approval" />
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 04 Pay rules ──────────────────────────────────────── -->
+  <section id="pay-rules" class="pay-section pay-section--alt">
+    <div class="container">
+      <div class="pay-row">
+        <div class="pay-body">
+          <div class="pay-num">04 &middot; Overtime &amp; Pay Rules</div>
+          <h2>Set your rules once. Every pay run follows them.</h2>
+          <p>Paid hours come straight from attendance, with your company's rules applied automatically. No calculator, no spreadsheet.</p>
+          <ul class="pay-check-list">
+            <li>Daily and weekly overtime. With both on, each week pays whichever gives more overtime</li>
+            <li>Automatic unpaid breaks on longer shifts</li>
+            <li>Thresholds you set to match your province's rules</li>
+            <li>Time zones across Canada</li>
+            <li>Weekend and holiday rates as a flat amount, an amount over base or a multiplier</li>
+          </ul>
+        </div>
+        <div class="pay-media">
+          <figure class="pay-shot pay-shot--narrow">
+            <figcaption class="pay-shot-bar"><span></span><span></span><span></span><em>Setup &middot; Attendance</em></figcaption>
+            <img src="/images/payroll/pay-rules.webp" width="748" height="690" loading="lazy" decoding="async"
+                 alt="Attendance settings in Accountium with lateness thresholds, time zone, reminder emails, unpaid break, and daily and weekly overtime" />
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 05 Run payroll ────────────────────────────────────── -->
+  <section id="run-payroll" class="pay-section">
+    <div class="container">
+      <div class="pay-row">
+        <div class="pay-body">
+          <div class="pay-num">05 &middot; Approve &amp; Run Payroll</div>
+          <h2>From approved hours to pay run in one click</h2>
+          <p>Approve a schedule's hours on the attendance board and run payroll from it. Or start a pay run for any period. Either way, deductions are calculated for you.</p>
+          <ul class="pay-check-list">
+            <li>Approve, then run payroll, with an undo if you need it</li>
+            <li>Hourly and salaried employees in one run</li>
+            <li>Regular, holiday and overtime hours, plus bonus and MSP</li>
+            <li>Vacation pay calculated automatically</li>
+            <li>CPP, EI and income tax worked out for every employee</li>
+            <li>Total gross, deductions and net before you confirm</li>
+          </ul>
+        </div>
+        <div class="pay-media pay-media--pair">
+          <figure class="pay-shot">
+            <figcaption class="pay-shot-bar"><span></span><span></span><span></span><em>Attendance &middot; Approve</em></figcaption>
+            <img src="/images/payroll/attendance.webp" width="1386" height="403" loading="lazy" decoding="async"
+                 alt="Attendance board in Accountium with a week of shifts ready to approve and buttons to approve and run payroll" />
+          </figure>
+          <figure class="pay-shot pay-shot--narrow">
+            <figcaption class="pay-shot-bar"><span></span><span></span><span></span><em>Run Payroll</em></figcaption>
+            <img src="/images/payroll/run-payroll.webp" width="480" height="639" loading="lazy" decoding="async"
+                 alt="Run payroll screen in Accountium with pay period, hourly and salaried employees, hour inputs and a gross, deductions and net pay summary" />
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 06 Remittances ────────────────────────────────────── -->
+  <section id="remittances" class="pay-section pay-section--alt">
+    <div class="container">
+      <div class="pay-row">
+        <div class="pay-body">
+          <div class="pay-num">06 &middot; Remittances</div>
+          <h2>Your CRA remittance, already added up</h2>
+          <p>Pick the month and Accountium totals what you owe from the pay runs in that period: employee deductions and employer contributions, side by side.</p>
+          <ul class="pay-check-list">
+            <li>CPP and EI, employee and employer shares</li>
+            <li>Income tax withheld</li>
+            <li>Employee and employer subtotals and total remittance</li>
+            <li>Remittance history by year, with gross payroll and headcount</li>
+          </ul>
+        </div>
+        <div class="pay-media">
+          <figure class="pay-shot pay-shot--narrow">
+            <figcaption class="pay-shot-bar"><span></span><span></span><span></span><em>Remittance</em></figcaption>
+            <img src="/images/payroll/remittance.webp" width="697" height="693" loading="lazy" decoding="async"
+                 alt="Monthly remittance summary in Accountium with CPP, EI and income tax for employees and employer and the total remittance" />
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 07 History, T4s, ROEs ─────────────────────────────── -->
+  <section id="reports" class="pay-section">
+    <div class="container">
+      <div class="pay-row">
+        <div class="pay-body">
+          <div class="pay-num">07 &middot; Payroll History, T4s &amp; ROEs</div>
+          <h2>Every pay run on record, and year-end ready</h2>
+          <p>See every pay date with each employee's hours, wage, gross, CPP, EI, tax and net. When the year ends or someone leaves, the forms are a click away.</p>
+          <ul class="pay-check-list">
+            <li>Year totals for gross, net and amounts withheld</li>
+            <li>Each pay run traced back to its attendance schedule</li>
+            <li>T4 slips with XML export for filing</li>
+            <li>Records of Employment exported for ROE Web, with amendments</li>
+            <li>Vacation pay payouts from accrued balances</li>
+            <li>CSV export of payroll history</li>
+          </ul>
+        </div>
+        <div class="pay-media pay-media--full">
+          <figure class="pay-shot">
+            <figcaption class="pay-shot-bar"><span></span><span></span><span></span><em>Payroll History</em></figcaption>
+            <img src="/images/payroll/payroll-history.webp" width="1373" height="492" loading="lazy" decoding="async"
+                 alt="Payroll history in Accountium with year totals and a pay date breakdown of hours, wage, gross, CPP, EI, tax, withheld and net, plus ROE, Vacation, T4 and CSV export buttons" />
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Why One System Divider ────────────────────────────── -->
+  <section class="b4s2" aria-labelledby="one-system-heading">
+    <h2 id="one-system-heading">Why one system beats three</h2>
+    <p>Most businesses schedule in one app, track time in another, and run payroll and books somewhere else.</p>
+  </section>
+
+  <!-- ── Why One System Content ────────────────────────────── -->
+  <section class="content-section bg-subtle" aria-label="One system vs. stacked tools">
+    <div class="container">
+      <div class="feature-block">
+        <div class="pay-compare">
+          <div class="pay-compare-col">
+            <h3>The usual setup</h3>
+            <ol>
+              <li>Build schedules in a scheduling app</li>
+              <li>Export timesheets</li>
+              <li>Re-enter hours in payroll</li>
+              <li>Re-post payroll to accounting</li>
+              <li>Pay for every add-on separately</li>
+            </ol>
+            <p class="pay-compare-sum">More tools, more fees, more errors.</p>
+          </div>
+          <div class="pay-compare-col pay-compare-col--us">
+            <h3>With Accountium</h3>
+            <ol>
+              <li>Scheduling, clock-in, payroll and books in one place</li>
+              <li>Approved hours flow straight into the pay run</li>
+              <li>Remittances and T4s built from the same records</li>
+              <li>One login for owners, managers and accountants</li>
+              <li>One all-inclusive price</li>
+            </ol>
+            <p class="pay-compare-sum">Hours entered once. Payroll done right.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Who It's For Divider ──────────────────────────────── -->
+  <section class="b4s2" aria-labelledby="who-heading">
+    <h2 id="who-heading">Built for teams that work in shifts</h2>
+    <p>Especially useful when staff work at more than one location.</p>
+  </section>
+
+  <!-- ── Who It's For Content ──────────────────────────────── -->
+  <section class="content-section" aria-label="Who payroll scheduling and GPS clock-in is for">
+    <div class="container">
+      <div class="feature-block">
+        <div class="grid-3">
+          <div class="card pay-who-card">
+            <h3>Healthcare &amp; home care</h3>
+            <p>Nurses and caregivers at client sites, with shift premiums and proof they clocked in on location.</p>
+          </div>
+          <div class="card pay-who-card">
+            <h3>Construction &amp; trades</h3>
+            <p>Crews across job sites, with daily and weekly overtime handled for you.</p>
+          </div>
+          <div class="card pay-who-card">
+            <h3>Cleaning &amp; facilities</h3>
+            <p>Staff moving between buildings, with each clock-in checked against the right address.</p>
+          </div>
+          <div class="card pay-who-card">
+            <h3>Retail &amp; hospitality</h3>
+            <p>Weekly rosters, weekend rates and late arrivals tracked without spreadsheets.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FAQ Divider ───────────────────────────────────────── -->
+  <section class="b4s2" aria-labelledby="faq-heading">
+    <h2 id="faq-heading">Frequently Asked Questions</h2>
+    <p>Common questions about payroll, scheduling and GPS clock-in.</p>
+  </section>
+
+  <!-- ── FAQ Content ───────────────────────────────────────── -->
+  <section class="content-section bg-subtle" aria-label="FAQ">
+    <div class="container">
+      <div class="feature-block">
+        <ul class="criteria-list">
+          <li>
+            <strong>Can employees clock in from their phone?</strong>
+            <p>Yes. With employee self-tracking turned on, staff clock in and out themselves and get reminder emails before their shift and if they miss a punch. If you prefer, admins can enter the times instead.</p>
+          </li>
+          <li>
+            <strong>How does the GPS clock-in work?</strong>
+            <p>A manager sets the address of each work area. When an employee clocks in, Accountium records whether they were at that location and the postal code they clocked in from. You see it on the attendance board before you approve hours.</p>
+          </li>
+          <li>
+            <strong>Does Accountium calculate CPP, EI and income tax?</strong>
+            <p>Yes. Each pay run calculates CPP, EI and income tax for every employee, and the remittance screen totals the employee and employer amounts for the month.</p>
+          </li>
+          <li>
+            <strong>How is overtime calculated?</strong>
+            <p>You set daily and weekly overtime thresholds and each employee's overtime rate. With both thresholds on, each week pays whichever gives the employee more overtime.</p>
+          </li>
+          <li>
+            <strong>Can I produce T4s and ROEs?</strong>
+            <p>Yes. T4 slips can be exported as XML for filing, and Records of Employment can be exported for ROE Web, including amendments to an ROE already filed.</p>
+          </li>
+          <li>
+            <strong>Can your team run payroll for us?</strong>
+            <p>Yes. Our accounting team can run payroll and keep your books on the same platform, so you can switch between doing it yourself and having it done for you without moving any data. <a href="/resources/services/">See our services</a>.</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Related Resources Content ─────────────────────────── -->
+  <section class="content-section" aria-label="Keep reading">
+    <div class="container">
+      <div class="feature-block">
+        <ul class="criteria-list">
+          <li>
+            <strong><a href="/payroll-compliance-canada/">Payroll Compliance in Canada</a></strong>
+            <p>CPP, EI, income tax withholdings — navigating Canadian payroll rules is complex. A full guide to every requirement for employers.</p>
+          </li>
+          <li>
+            <strong><a href="/resources/accounting-software-with-payroll-included/">Accounting Software With Payroll Included</a></strong>
+            <p>What it actually costs when other platforms treat payroll as a metered add-on — and what "included" really means on Accountium.</p>
+          </li>
+          <li>
+            <strong><a href="/features/">All Accountium Features</a></strong>
+            <p>See payroll alongside sales, purchases, banking, inventory and reporting in one platform.</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <CTASection
+    headline="Schedule it. Track it. Pay it. File it."
+    subline="See how Accountium turns your shifts into accurate payroll, remittances and T4s, without the spreadsheets."
+    ctaLabel="Try Accountium"
+    ctaHref={site.appUrl}
+    secondaryLabel="Talk to our team"
+    secondaryHref="/contact/"
+  />
+
+</BaseLayout>
+
+<style>
+  /* ── Hero ───────────────────────────────────────────────── */
+  .pay-hero {
+    padding-top: calc(var(--header-height) + var(--space-16));
+    padding-bottom: var(--space-16);
+    background:
+      radial-gradient(ellipse 70% 50% at 50% -5%, rgba(8, 145, 178, 0.07) 0%, transparent 60%),
+      var(--color-bg);
+  }
+
+  .pay-hero-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .pay-hero-inner h1 {
+    font-size: var(--text-3xl);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    margin: var(--space-4) 0 var(--space-5);
+  }
+
+  .pay-lead {
+    font-size: var(--text-lg);
+    color: var(--color-text-secondary);
+    line-height: 1.7;
+    max-width: 62ch;
+    margin: 0 auto var(--space-8);
+  }
+
+  .pay-hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-4);
+    margin-bottom: var(--space-16);
+  }
+
+  /* ── Chips nav ──────────────────────────────────────────── */
+  .pay-chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-8);
+  }
+
+  .pay-chips a {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    padding: 7px 14px;
+    border-radius: var(--radius-full);
+    transition: border-color var(--duration-fast), color var(--duration-fast);
+  }
+
+  .pay-chips a:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  .pay-chips span {
+    color: var(--color-accent);
+    margin-right: 6px;
+    font-family: var(--font-mono);
+  }
+
+  /* ── Flow strip ─────────────────────────────────────────── */
+  .pay-flow {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    width: 100%;
+    background: var(--color-text-primary);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    text-align: left;
+  }
+
+  .pay-flow > div {
+    padding: var(--space-4) var(--space-4);
+    color: #fff;
+    border-right: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .pay-flow .pay-flow-last {
+    border-right: none;
+    background: var(--color-accent);
+  }
+
+  .pay-flow i {
+    display: block;
+    font-style: normal;
+    color: var(--color-accent);
+    font-weight: 700;
+    font-size: var(--text-xs);
+    letter-spacing: 0.06em;
+    margin-bottom: 2px;
+  }
+
+  .pay-flow .pay-flow-last i { color: #fff; }
+
+  .pay-flow b {
+    display: block;
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+
+  .pay-flow small {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: var(--text-xs);
+  }
+
+  .pay-flow .pay-flow-last small { color: rgba(255, 255, 255, 0.9); }
+
+  @media (max-width: 860px) {
+    .pay-flow { grid-template-columns: repeat(3, 1fr); }
+    .pay-flow > div:nth-child(3) { border-right: none; }
+    .pay-flow > div { border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
+  }
+
+  @media (max-width: 480px) {
+    .pay-flow { grid-template-columns: repeat(2, 1fr); }
+    .pay-flow > div:nth-child(odd) { border-right: 1px solid rgba(255, 255, 255, 0.12); }
+    .pay-flow > div:nth-child(even) { border-right: none; }
+  }
+
+  /* ── Feature sections ───────────────────────────────────── */
+  .pay-section {
+    padding: var(--space-16) 0;
+  }
+
+  .pay-section--alt {
+    background: rgba(8, 145, 178, 0.03);
+  }
+
+  .pay-row {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--space-8);
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .pay-body {
+    max-width: 640px;
+  }
+
+  .pay-num {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--color-accent);
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: var(--space-3);
+  }
+
+  .pay-body h2 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: var(--space-3);
+  }
+
+  .pay-body > p {
+    font-size: var(--text-base);
+    color: var(--color-text-secondary);
+    line-height: 1.7;
+    margin: 0 auto var(--space-6);
+  }
+
+  .pay-check-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+    max-width: 560px;
+  }
+
+  .pay-check-list li {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 8px;
+    text-align: left;
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+  }
+
+  .pay-check-list li::before {
+    content: '\2713';
+    color: var(--color-accent);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* ── Screenshots ────────────────────────────────────────── */
+  .pay-media {
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .pay-media--full {
+    max-width: 960px;
+  }
+
+  .pay-media--pair,
+  .pay-media--stack {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-8);
+  }
+
+  .pay-shot {
+    width: 100%;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--color-surface);
+    box-shadow: var(--shadow-md);
+  }
+
+  .pay-shot--narrow { max-width: 340px; margin: 0 auto; }
+
+  .pay-shot-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    background: var(--color-text-primary);
+  }
+
+  .pay-shot-bar span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+  }
+
+  .pay-shot-bar em {
+    font-style: normal;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: var(--text-xs);
+    margin-left: 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .pay-shot img { width: 100%; height: auto; }
+
+  /* ── Comparison (them vs. us) ───────────────────────────── */
+  .pay-compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-6);
+    max-width: 920px;
+    margin: 0 auto;
+  }
+
+  .pay-compare-col {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-8);
+  }
+
+  .pay-compare-col--us {
+    border: 1.5px solid var(--color-accent);
+    background: var(--color-accent-dim);
+  }
+
+  .pay-compare-col h3 {
+    font-size: var(--text-lg);
+    font-weight: 700;
+    margin-bottom: var(--space-4);
+  }
+
+  .pay-compare-col ol {
+    padding-left: var(--space-5);
+    color: var(--color-text-secondary);
+    font-size: var(--text-sm);
+    line-height: 1.7;
+  }
+
+  .pay-compare-col li { margin-bottom: var(--space-2); }
+
+  .pay-compare-sum {
+    margin-top: var(--space-4);
+    font-weight: 600;
+    font-size: var(--text-sm);
+    color: var(--color-text-primary);
+  }
+
+  @media (max-width: 640px) {
+    .pay-compare { grid-template-columns: 1fr; }
+  }
+
+  /* ── Who cards ──────────────────────────────────────────── */
+  .pay-who-card {
+    padding: var(--space-6);
+  }
+
+  .pay-who-card h3 {
+    font-size: var(--text-base);
+    font-weight: 700;
+    margin-bottom: var(--space-2);
+  }
+
+  .pay-who-card p {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* ── Shared b4s2 / content-section dividers ────────────── */
+  .b4s2 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: var(--space-6);
+    padding: var(--space-16) var(--space-8);
+    position: relative;
+    background: radial-gradient(ellipse at 50% 80%, rgba(8, 145, 178, 0.06) 0%, transparent 50%);
+  }
+
+  .b4s2::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1px;
+    height: var(--space-16);
+    background: linear-gradient(to bottom, transparent, var(--color-accent), transparent);
+  }
+
+  .b4s2 h2 {
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    margin-bottom: var(--space-4);
+  }
+
+  .b4s2 p {
+    font-size: var(--text-base);
+    color: var(--color-text-secondary);
+    line-height: 1.7;
+    max-width: 58ch;
+    margin: 0 auto;
+  }
+
+  .content-section {
+    padding: var(--space-16) 0;
+  }
+
+  .bg-subtle {
+    background: rgba(8, 145, 178, 0.03);
+  }
+
+  .container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 var(--space-8);
+  }
+
+  .feature-block {
+    margin-bottom: var(--space-16);
+  }
+
+  .feature-block:last-child {
+    margin-bottom: 0;
+  }
+
+  .criteria-list {
+    list-style: none;
+    max-width: 680px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    padding: 0;
+  }
+
+  .criteria-list li {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding-left: var(--space-6);
+    position: relative;
+  }
+
+  .criteria-list li::before {
+    content: "\25C8";
+    position: absolute;
+    left: 0;
+    top: 2px;
+    font-size: var(--text-xs);
+    color: var(--color-accent);
+  }
+
+  .criteria-list strong {
+    font-size: var(--text-base);
+    font-weight: 600;
+    color: var(--color-text-primary);
+    letter-spacing: -0.01em;
+  }
+
+  .criteria-list p {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  .criteria-list a {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+</style>

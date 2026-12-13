@@ -160,4 +160,14 @@ export const resources: Resource[] = [
     href: '/resources/ai-consulting-services/',
     icon: '✳',
   },
+  {
+    id: 16,
+    title: 'Payroll Software',
+    excerpt: 'Scheduling, GPS clock-in, overtime rules, CRA remittances, T4s and ROEs — everything payroll, built into the same platform that keeps your books.',
+    category: 'Technology',
+    date: 'Dec 13, 2026',
+    readTime: 'Product update',
+    href: '/payroll-software/',
+    icon: '⊞',
+  },
 ];
