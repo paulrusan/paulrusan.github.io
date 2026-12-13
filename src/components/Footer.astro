@@ -6,11 +6,18 @@ const year = new Date().getFullYear();
 const footerLinks = {
   Product: [
     { label: 'Features', href: '/features/' },
+    { label: 'Pricing',  href: '/pricing/' },
     { label: 'Security', href: '/about/#security' },
   ],
   Company: [
-    { label: 'About',   href: '/about/' },
-    { label: 'Contact', href: '/contact/' },
+    { label: 'About',    href: '/about/' },
+    { label: 'Services', href: '/resources/services/' },
+    { label: 'Contact',  href: '/contact/' },
+  ],
+  Resources: [
+    { label: 'All Resources',  href: '/resources/' },
+    { label: 'AI Consulting',  href: '/resources/ai-consulting-services/' },
+    { label: 'Why We Built Accountium', href: '/resources/why-we-built-accountium/' },
   ],
   Legal: [
     { label: 'Privacy Policy',   href: '/privacy/' },
@@ -62,7 +69,7 @@ const footerLinks = {
 
   .footer-top {
     display: grid;
-    grid-template-columns: 2fr repeat(3, 1fr);
+    grid-template-columns: 1.6fr repeat(4, 1fr);
     gap: var(--space-8);
     margin-bottom: var(--space-12);
   }

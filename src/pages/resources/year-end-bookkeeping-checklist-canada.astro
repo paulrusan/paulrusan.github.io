@@ -518,6 +518,28 @@ const articleSchema = {
     </div>
   </section>
 
+  <!-- ── Related Resources Content ─────────────────────────── -->
+  <section class="content-section" aria-label="Related resources">
+    <div class="container">
+      <div class="feature-block">
+        <ul class="criteria-list">
+          <li>
+            <strong><a href="/payroll-compliance-canada/">Payroll Compliance in Canada: A 2026 Guide</a></strong>
+            <p>What every employer needs to know about CPP, EI, and CRA remittances.</p>
+          </li>
+          <li>
+            <strong><a href="/resources/signs-your-business-outgrew-spreadsheets/">5 Signs Your Business Has Outgrown Spreadsheets</a></strong>
+            <p>Still running your books in a spreadsheet? Here's how to know when it's time for something built to scale.</p>
+          </li>
+          <li>
+            <strong><a href="/features/">Explore Accountium's Features</a></strong>
+            <p>Bank feeds, auto-reconciliation, and payroll built into one platform, so your books stay current year-round.</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
 </BaseLayout>
 
 <style>
@@ -623,6 +645,53 @@ const articleSchema = {
 
   .feature-block:last-child {
     margin-bottom: 0;
+  }
+
+  .criteria-list {
+    list-style: none;
+    max-width: 680px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    padding: 0;
+  }
+
+  .criteria-list li {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding-left: var(--space-6);
+    position: relative;
+  }
+
+  .criteria-list li::before {
+    content: "◈";
+    position: absolute;
+    left: 0;
+    top: 2px;
+    font-size: var(--text-xs);
+    color: var(--color-accent);
+  }
+
+  .criteria-list strong {
+    font-size: var(--text-base);
+    font-weight: 600;
+    color: var(--color-text-primary);
+    letter-spacing: -0.01em;
+  }
+
+  .criteria-list p {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  .criteria-list a {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
 
   .feature-block-heading {

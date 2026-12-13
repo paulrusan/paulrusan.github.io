@@ -234,6 +234,18 @@ import CTASection from '../components/CTASection.astro';
 
   <div class="feat-divider" aria-hidden="true"></div>
 
+  <section class="section-sm" aria-labelledby="learn-more-heading">
+    <div class="container">
+      <h2 id="learn-more-heading" class="sr-only">Learn more</h2>
+      <p class="learn-more-note">
+        See these features come together in <a href="/accounting-platform/">our live accounting platform</a>,
+        or get the full picture of <a href="/accounting-software/">our online accounting software</a>.
+      </p>
+    </div>
+  </section>
+
+  <div class="feat-divider" aria-hidden="true"></div>
+
   <CTASection
     headline="See it in action"
     subline="Accountium — One Platform. Any Industry. Any Team Size."
@@ -244,6 +256,21 @@ import CTASection from '../components/CTASection.astro';
 </BaseLayout>
 
 <style>
+  .learn-more-note {
+    max-width: 60ch;
+    margin: 0 auto;
+    text-align: center;
+    font-size: var(--text-base);
+    color: var(--color-text-secondary);
+    line-height: 1.7;
+  }
+
+  .learn-more-note a {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
   .page-hero {
     padding-top: calc(var(--header-height) + var(--space-16));
   }

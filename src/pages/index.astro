@@ -205,6 +205,51 @@ const features = [
   </section>
 
   <!-- ════════════════════════════════════════════════════════
+       CHAPTER 03.5 — Guides & resources
+  ════════════════════════════════════════════════════════ -->
+  <div class="chapter-divider reveal">
+    <div class="container">
+      <div class="chapter-drip"></div>
+      <div class="chapter-label-row">
+        <span class="chapter-title">Guides &amp; resources</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="guides-section" aria-labelledby="guides-heading">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2 id="guides-heading">Learn more before you switch</h2>
+      </div>
+      <div class="guides-grid">
+        <a class="guide-card reveal" href="/resources/why-we-built-accountium/">
+          <h3>Why We Built Accountium</h3>
+          <p>No ads, no upsell popups, no add-on tiers — why we built our own platform instead of using QuickBooks.</p>
+          <span class="guide-link">Read the guide &rarr;</span>
+        </a>
+        <a class="guide-card reveal" href="/resources/accountium-vs-quickbooks/">
+          <h3>Accountium vs. QuickBooks</h3>
+          <p>Both handle the basics. Here's where they actually differ — payroll, pricing, and what switching looks like.</p>
+          <span class="guide-link">Read the guide &rarr;</span>
+        </a>
+        <a class="guide-card reveal" href="/resources/signs-your-business-outgrew-spreadsheets/">
+          <h3>Outgrown Spreadsheets?</h3>
+          <p>Five clear signs your business has outgrown spreadsheets — and what to do about it before it costs you.</p>
+          <span class="guide-link">Read the guide &rarr;</span>
+        </a>
+        <a class="guide-card reveal" href="/resources/ai-consulting-services/">
+          <h3>AI Consulting Services</h3>
+          <p>AI consulting, implementation, and database integration from a team that builds real software.</p>
+          <span class="guide-link">Read the guide &rarr;</span>
+        </a>
+      </div>
+      <div class="guides-more">
+        <a href="/resources/" class="btn btn-ghost">Browse all resources</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════
        CHAPTER 04 — Get started
   ════════════════════════════════════════════════════════ -->
   <div class="chapter-divider reveal">
@@ -714,6 +759,69 @@ const features = [
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: var(--space-6);
+  }
+
+  /* ── Guides & resources ──────────────────────────────────── */
+  .guides-section {
+    padding-block: var(--space-4) var(--space-16);
+  }
+
+  .guides-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-6);
+  }
+
+  .guide-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-6);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    box-shadow: var(--shadow-sm);
+    transition: box-shadow var(--duration-base) var(--ease-in-out), transform var(--duration-base) var(--ease-in-out);
+  }
+
+  .guide-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+
+  .guide-card h3 {
+    font-size: var(--text-base);
+    font-weight: 700;
+    color: var(--color-text-primary);
+    letter-spacing: -0.01em;
+  }
+
+  .guide-card p {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+    flex-grow: 1;
+  }
+
+  .guide-link {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-accent);
+  }
+
+  .guides-more {
+    display: flex;
+    justify-content: center;
+    margin-top: var(--space-10);
+  }
+
+  @media (max-width: 900px) {
+    .guides-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 560px) {
+    .guides-grid { grid-template-columns: 1fr; }
   }
 
   /* ── Bottom CTA ───────────────────────────────────────── */
