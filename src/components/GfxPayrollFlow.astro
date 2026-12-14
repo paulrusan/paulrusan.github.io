@@ -1,0 +1,105 @@
+<div class="pf-embed">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 230" width="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="pfT pfD">
+    <title id="pfT">Payroll pipeline from schedule to filing</title>
+    <desc id="pfD">A schedule connects to a GPS clock-in, which feeds a pay run, which produces T4 and ROE filings.</desc>
+
+    <!-- background spine -->
+    <path class="pf-spine" d="M24,150 H616" />
+
+    <!-- wires -->
+    <path id="pfP1" class="pf-wire" d="M154,150 H178" />
+    <path id="pfP2" class="pf-wire" d="M308,150 H332" />
+    <path id="pfP3" class="pf-wire" d="M462,150 H486" />
+
+    <g class="pf-moving">
+      <circle r="4" class="pf-dot"><animateMotion dur="1.6s" begin="0s"   repeatCount="indefinite"><mpath href="#pfP1"/></animateMotion></circle>
+      <circle r="4" class="pf-dot"><animateMotion dur="1.6s" begin="0.55s" repeatCount="indefinite"><mpath href="#pfP2"/></animateMotion></circle>
+      <circle r="4" class="pf-dot"><animateMotion dur="1.6s" begin="1.1s" repeatCount="indefinite"><mpath href="#pfP3"/></animateMotion></circle>
+    </g>
+
+    <!-- Card 1 · Schedule -->
+    <g>
+      <text class="pf-step" x="89" y="108" text-anchor="middle">01</text>
+      <rect class="pf-card" x="24" y="118" width="130" height="64" rx="12"/>
+      <circle class="pf-status" cx="142" cy="130" r="3.2"><animate attributeName="opacity" values="1;0.25;1" dur="1.6s" begin="0s" repeatCount="indefinite"/></circle>
+      <g class="pf-icon">
+        <rect x="78" y="130" width="22" height="18" rx="3"/>
+        <path d="M78,136 h22"/>
+        <path d="M84,127 v6 M94,127 v6"/>
+      </g>
+      <text class="pf-label" x="89" y="172" text-anchor="middle">Schedule</text>
+    </g>
+    <text class="pf-sub" x="89" y="200" text-anchor="middle">Shifts &amp; rates</text>
+
+    <!-- Card 2 · Clock in -->
+    <g>
+      <text class="pf-step" x="243" y="108" text-anchor="middle">02</text>
+      <rect class="pf-card" x="178" y="118" width="130" height="64" rx="12"/>
+      <circle class="pf-status" cx="296" cy="130" r="3.2"><animate attributeName="opacity" values="1;0.25;1" dur="1.6s" begin="0.55s" repeatCount="indefinite"/></circle>
+      <g class="pf-icon">
+        <path d="M243,127 C237,127 233,131 233,136 C233,142 243,150 243,150 C243,150 253,142 253,136 C253,131 249,127 243,127 Z"/>
+        <circle class="pf-icon-fill" cx="243" cy="136" r="3.2"/>
+      </g>
+      <text class="pf-label" x="243" y="172" text-anchor="middle">Clock in</text>
+    </g>
+    <text class="pf-sub" x="243" y="200" text-anchor="middle">GPS verified</text>
+
+    <!-- Card 3 · Pay -->
+    <g>
+      <text class="pf-step" x="397" y="108" text-anchor="middle">03</text>
+      <rect class="pf-card pf-card--accent" x="332" y="118" width="130" height="64" rx="12"/>
+      <circle class="pf-status" cx="450" cy="130" r="3.2"><animate attributeName="opacity" values="1;0.25;1" dur="1.6s" begin="1.1s" repeatCount="indefinite"/></circle>
+      <circle class="pf-icon-fill" cx="397" cy="137" r="11"/>
+      <text class="pf-dollar" x="397" y="142" text-anchor="middle">$</text>
+      <text class="pf-label" x="397" y="172" text-anchor="middle">Pay</text>
+    </g>
+    <text class="pf-sub" x="397" y="200" text-anchor="middle">CPP &middot; EI &middot; Tax</text>
+
+    <!-- Card 4 · File -->
+    <g>
+      <text class="pf-step" x="551" y="108" text-anchor="middle">04</text>
+      <rect class="pf-card" x="486" y="118" width="130" height="64" rx="12"/>
+      <g class="pf-icon">
+        <path d="M540,126 h12 l7,7 v18 h-19 Z"/>
+        <path d="M552,126 v7 h7"/>
+        <path d="M544,141 l3,3 l7,-7"/>
+      </g>
+      <text class="pf-label" x="551" y="172" text-anchor="middle">File</text>
+    </g>
+    <text class="pf-sub" x="551" y="200" text-anchor="middle">T4 &middot; ROE</text>
+  </svg>
+</div>
+
+<style is:global>
+  .pf-embed {
+    position: relative;
+    width: 100%;
+    max-width: 640px;
+    margin: var(--space-8) auto;
+  }
+
+  .pf-embed svg { display: block; width: 100%; height: auto; }
+
+  .pf-embed text { font-family: var(--font-sans); }
+
+  .pf-spine { fill: none; stroke: var(--color-border); stroke-width: 2; }
+  .pf-wire { fill: none; stroke: var(--color-border-strong); stroke-width: 2; stroke-dasharray: 4 6; }
+  .pf-dot { fill: var(--color-accent); }
+
+  .pf-card { fill: var(--color-surface); stroke: var(--color-border-strong); stroke-width: 1.5; }
+  .pf-card--accent { stroke: var(--color-accent); stroke-width: 2; }
+
+  .pf-icon { fill: none; stroke: var(--color-accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .pf-icon-fill { fill: var(--color-accent); stroke: none; }
+
+  .pf-dollar { font-size: 13px; font-weight: 700; fill: #fff; }
+
+  .pf-step { font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; fill: var(--color-accent); }
+  .pf-label { font-size: 15px; font-weight: 700; fill: var(--color-text-primary); }
+  .pf-sub { font-size: 11px; fill: var(--color-text-muted); }
+  .pf-status { fill: var(--color-accent); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pf-moving { display: none; }
+  }
+</style>

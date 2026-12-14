@@ -7,6 +7,7 @@ import GfxClientLedger from '../components/GfxClientLedger.astro';
 import GfxCleanVsCluttered from '../components/GfxCleanVsCluttered.astro';
 import GfxPayrollLine from '../components/GfxPayrollLine.astro';
 import GfxAIConnectedSystems from '../components/GfxAIConnectedSystems.astro';
+import GfxPayrollFlow from '../components/GfxPayrollFlow.astro';
 
 const catCode: Record<string, string> = {
   Accounting:  '1000',
@@ -100,7 +101,8 @@ const counts: Record<string, number> = {
               {r.id === 4 && <GfxCleanVsCluttered />}
               {r.id === 14 && <GfxPayrollLine />}
               {r.id === 15 && <GfxAIConnectedSystems />}
-              {r.id !== 12 && r.id !== 10 && r.id !== 13 && r.id !== 4 && r.id !== 14 && r.id !== 15 && (
+              {r.id === 16 && <GfxPayrollFlow />}
+              {r.id !== 12 && r.id !== 10 && r.id !== 13 && r.id !== 4 && r.id !== 14 && r.id !== 15 && r.id !== 16 && (
                 <div
                   class="rp-card-img"
                   style={`--c-bg: ${catBg[r.category]}; --c-fg: ${catFg[r.category]}`}
