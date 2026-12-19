@@ -56,8 +56,8 @@ export const resources: Resource[] = [
     excerpt: 'A cash flow statement tells you more than just profit — it tells you if your business can actually pay its bills. Here\'s how to read and act on yours.',
     category: 'Accounting',
     date: 'Feb 8, 2026',
-    readTime: '5 min read',
-    href: '#',
+    readTime: '2 min read',
+    href: '/resources/bookkeeping-services/#cash-flow',
     icon: '◎',
   },
   {
@@ -66,8 +66,8 @@ export const resources: Resource[] = [
     excerpt: 'Stop chasing payments. Set up recurring invoices, automated reminders, and online payment links so your cash flow takes care of itself.',
     category: 'Accounting',
     date: 'Feb 10, 2026',
-    readTime: '4 min read',
-    href: '#',
+    readTime: '2 min read',
+    href: '/resources/bookkeeping-services/#invoice-faster',
     icon: '⬒',
   },
   {
@@ -169,5 +169,15 @@ export const resources: Resource[] = [
     readTime: 'Product update',
     href: '/payroll-software/',
     icon: '⊞',
+  },
+  {
+    id: 17,
+    title: 'Bookkeeping & Payroll Services That Run Your Way',
+    excerpt: 'We set up your bookkeeping and payroll around how you already work, then automate it. Plus how to invoice faster and read your cash flow.',
+    category: 'Bookkeeping',
+    date: 'Dec 18, 2026',
+    readTime: '7 min read',
+    href: '/resources/bookkeeping-services/',
+    icon: '◈',
   },
 ];
