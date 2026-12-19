@@ -6,6 +6,6 @@ export const site = {
   url: 'https://www.accountium.io',
   ogImage: '/images/og-image.png',
   twitterHandle: '@accountium',
-  email: 'office@accountium.io',
+  email: 'office@myaccountium.com',
   appUrl: 'https://www.myaccountium.com/Account/SignIn',
 };
