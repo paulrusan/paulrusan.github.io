@@ -3,11 +3,11 @@
 ## Project Overview
 
 Static marketing website for **Accountium**, an AI-powered accounting software.
-Built with **Astro 4** (static output), TypeScript, vanilla CSS.
+Built with **Astro 5** (static output), TypeScript, vanilla CSS.
 
 ## Key Files
 
-- `DESIGN.md` — Design system: colors, typography, spacing, component patterns
+- `DESIGN.md` — Design system: typography, spacing, component patterns (its color tables describe an older dark theme; `src/styles/global.css` is the source of truth for colors)
 - `GUIDE-CC.md` — Build guide: Astro conventions, data architecture, component patterns
 - `src/data/` — All site content as typed TypeScript arrays
 - `src/components/` — Reusable `.astro` components
@@ -26,8 +26,8 @@ Built with **Astro 4** (static output), TypeScript, vanilla CSS.
 
 ## Site URL
 
-Production: `https://accountium.ca`
-Update `site` in `astro.config.mjs` before deployment.
+Production: `https://www.accountium.io` (`accountium.io` redirects there).
+Set as `site` in `astro.config.mjs` and as the custom domain in `public/CNAME` — keep the two in sync.
 
 ## Adding Content
 
@@ -36,21 +36,24 @@ Update `site` in `astro.config.mjs` before deployment.
 
 ## Deployment
 
-GitHub Actions → FTP (see GUIDE-CC.md for workflow template).
-Or push to Netlify/Vercel — zero config needed for static output.
+GitHub Pages, via `.github/workflows/deploy.yml`. Every push to `main` builds the site and
+publishes it live (the workflow can also be run manually from the Actions tab).
+The FTP and Netlify/Vercel sections in `GUIDE-CC.md` are generic templates, not used here.
 
 ## Contact Form
 
-Uses Formspree. User must create account at formspree.io and replace
-`YOUR_FORM_ID` in `src/pages/contact.astro` with their actual form endpoint ID.
+Uses Formspree. `src/pages/contact.astro` reads the form ID from the `PUBLIC_FORMSPREE_ID`
+environment variable at build time and falls back to the placeholder `YOUR_FORM_ID`.
+For production it must be set on the build step in `.github/workflows/deploy.yml`;
+as of 2026-12-18 it is not, so the live form posts to the placeholder.
 
 ## Design Principles
 
-- **Dark mode first** — `--color-bg: #09090f`
+- **Light theme** — "Iceberg" palette, `--color-bg: #f0f7f9`, accent `#0891b2`
 - **Minimal chrome** — let content breathe, negative space is a feature
 - **Glass morphism** — conic gradient borders, backdrop blur on floating elements
 - **Responsive motion** — cursor-following zoom on cards, smooth easing
-- See `DESIGN.md` for full token reference
+- See `src/styles/global.css` for the full token reference
 
 ## Commands
 
