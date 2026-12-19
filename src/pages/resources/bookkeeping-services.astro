@@ -5,64 +5,44 @@ import GfxMonthlyClose from '../../components/GfxMonthlyClose.astro';
 import GfxWorkflowSteps from '../../components/GfxWorkflowSteps.astro';
 
 const canonicalURL = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site).href;
-const bookingHref = 'mailto:office@myaccountium.com?subject=Free%20workflow%20call';
-
+const bookingHref = `mailto:${site.email}?subject=Free%20workflow%20call`;
 const description =
-  'Bookkeeping and payroll services for Canadian small businesses, set up around your workflow and automated, with faster invoicing and clearer cash flow.';
+  'Bookkeeping and payroll services for Canadian small businesses, customized around your workflow, then automated. You only step in to review and approve.';
 
-const comparison = [
-  ['One generic chart of accounts', 'Accounts, classes and job codes that match how you run things'],
-  ['Every transaction categorized by hand', 'Bank rules that sort transactions automatically, your way'],
-  ['Payroll rebuilt every pay period', 'Pay runs set up once with your schedules, rates and deductions'],
-  ['Receipts piling up in email', 'Forward a bill by email and it lands in your bills inbox'],
-  ['Reports that come too late to act on', 'Live reports built around the numbers you actually watch'],
+const ic: Record<string, string> = {
+ ledger:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+ rules:'<path d="M4 6h10M4 12h6M4 18h10"/><path d="M17 9l3 3-3 3"/>',
+ pay:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M7 12h.01M17 12h.01"/>',
+ tax:'<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13l6-3M9 10h.01M15 14h.01"/>',
+ mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6l8.5 7 8.5-7"/>',
+ chart:'<path d="M4 20h16M7 16v-5M12 16V7M17 16v-8"/>'
+};
+const cust = [
+ ['ledger','Chart of accounts & job tracking','Accounts, classes and job or project codes that mirror how you actually run and price your work.'],
+ ['rules','Bank rules','Transactions from your bank feeds sorted to the right account, vendor and job automatically.'],
+ ['pay','Payroll your way','Pay schedules, rates, overtime, deductions and remittances set up once and prepared every pay period.'],
+ ['tax','Sales tax','GST/HST, PST and QST applied the way your business needs and tracked for every filing period.'],
+ ['mail','Email-driven workflows','Forward a bill or a request by email and Accountium files it, ready for you to approve.'],
+ ['chart','Reports & approvals','Dashboards and reports built around your key numbers, with approval steps for payroll and payments.']
 ];
 
-const steps = [
-  { name: 'Show us your workflow', text: 'A free call where we learn how money moves through your business: how you invoice, buy, pay staff and track jobs.' },
-  { name: 'We customize Accountium', text: 'We set up your accounts, bank rules, invoice templates, payroll schedules and approvals to match, and bring your existing data across.' },
-  { name: 'It runs automatically', text: 'Transactions are categorized, bills captured, pay runs prepared and sales tax tracked every day, without you rekeying anything.' },
-  { name: 'You review and approve', text: 'Check live reports, approve payroll and payments, and tell us when something changes. We adjust the automation as you grow.' },
+const exs = [
+ ['Contractor','Job costs that track themselves','Every bill and pay run is tagged to a job, so profit per project is visible without a spreadsheet.'],
+ ['Retail shop','Daily sales without rekeying','Card deposits and bank transactions are matched and categorized each day, with sales tax split out.'],
+ ['Service business','Bills in by email, paid on approval','Suppliers’ invoices forwarded to an inbox become bills you approve with one click.']
 ];
 
-const customize = [
-  { icon: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>', name: 'Chart of accounts and job tracking', text: 'Accounts, classes and job or project codes that mirror how you actually run and price your work.' },
-  { icon: '<path d="M4 6h10M4 12h6M4 18h10"/><path d="M17 9l3 3-3 3"/>', name: 'Bank rules', text: 'Transactions from your bank feeds sorted to the right account, vendor and job automatically.' },
-  { icon: '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M7 12h.01M17 12h.01"/>', name: 'Payroll', text: 'Pay schedules, rates, overtime, deductions and remittances set up once and prepared every pay period.' },
-  { icon: '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13l6-3M9 10h.01M15 14h.01"/>', name: 'Sales tax', text: 'GST/HST, PST and QST applied the way your business needs and tracked for every filing period.' },
-  { icon: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6l8.5 7 8.5-7"/>', name: 'Email-driven workflows', text: 'Forward a bill or a request by email and Accountium files it, ready for you to approve.' },
-  { icon: '<path d="M4 20h16M7 16v-5M12 16V7M17 16v-8"/>', name: 'Reports and approvals', text: 'Dashboards and reports built around your key numbers, with approval steps for payroll and payments.' },
+const faq = [
+ ['What does “customized” actually mean?','We set Accountium up around your business: your accounts and job codes, the way you invoice and buy, your payroll schedules and the reports you check. Nothing is forced into a generic template.'],
+ ['Do I have to change how I work?','No. We start from how you already work and automate that. If we see something that could be simpler, we suggest it, but you decide.'],
+ ['What can be automated?','Almost everything routine: categorizing bank transactions, capturing bills and receipts, preparing pay runs and remittances, tracking sales tax and sending reports. If you do it the same way every time, we can automate it.'],
+ ['What happens to my existing books?','We bring your existing data across as part of setup, so your history and opening balances are in place from day one.'],
+ ['Can I still do things myself?','Yes. You always have your own login to Accountium and can see, run or change anything yourself. The automation does the routine work; you stay in control.'],
+ ['Is payroll included?','Yes. Payroll, CPP, EI and income tax deductions, CRA remittances and year-end slips can all be set up and automated.'],
+ ['Is my data secure?','Your data is stored on Microsoft Azure cloud infrastructure. See our Security page for details.']
 ];
 
-const examples = [
-  { who: 'Contractor', name: 'Job costs that track themselves', text: 'Every bill and pay run is tagged to a job, so profit per project is visible without a spreadsheet.' },
-  { who: 'Retail shop', name: 'Daily sales without rekeying', text: 'Card deposits and bank transactions are matched and categorized each day, with sales tax split out.' },
-  { who: 'Service business', name: 'Bills in by email, paid on approval', text: 'Suppliers’ invoices forwarded to an inbox become bills you approve with one click.' },
-];
-
-const invoiceTips = [
-  { name: 'Invoice the day the work is done', text: 'The payment clock starts when the invoice goes out. Every day you wait to send it is a day added to when you get paid.' },
-  { name: 'Turn approved estimates into invoices', text: 'The customer, line items and tax are already there. Converting saves retyping and keeps the invoice consistent with the quote.' },
-  { name: 'Put repeat work on recurring invoices', text: 'Retainers, rent and maintenance contracts are the same every month, so nobody should have to remember to bill them.' },
-  { name: 'State a due date, not just terms', text: '“Due January 15” is harder to misread than “Net 30”.' },
-  { name: 'Get the details right the first time', text: 'Include your GST/HST number. Business customers need it on purchases of $100 or more to claim their input tax credits, and a missing number can hold up payment.' },
-  { name: 'Make paying easy and follow up on a schedule', text: 'Offer an online way to pay, then send a reminder just before the due date and again as soon as an invoice is late.' },
-];
-
-const faqs = [
-  { q: 'What does “customized” bookkeeping mean?', a: 'We set Accountium up around your business: your accounts and job codes, the way you invoice and buy, your payroll schedules and the reports you check. Nothing is forced into a generic template.' },
-  { q: 'Do I have to change how I work?', a: 'No. We start from how you already work and automate that. If we see something that could be simpler, we suggest it, but you decide.' },
-  { q: 'What bookkeeping tasks can be automated?', a: 'Most routine work: categorizing bank transactions, capturing bills and receipts, preparing pay runs and remittances, tracking sales tax and sending reports. If you do it the same way every time, it is a good candidate for automation.' },
-  { q: 'Is payroll included?', a: 'Yes. Payroll, CPP, EI and income tax deductions, CRA remittances and year-end slips can all be set up and automated.' },
-  { q: 'What happens to my existing books?', a: 'We bring your existing data across as part of setup, so your history and opening balances are in place from day one.' },
-  { q: 'Can I still do things myself?', a: 'Yes. You always have your own login to Accountium and can see, run or change anything yourself. The automation does the routine work; you stay in control.' },
-  { q: 'How can I get invoices paid faster?', a: 'Send the invoice the day the work is done, show a clear due date and your GST/HST number, offer an online way to pay, and send reminders on a schedule. Recurring invoices remove the delay altogether for repeat work.' },
-  { q: 'Why is my business profitable but short of cash?', a: 'Profit counts a sale when you invoice it, while cash only arrives when the customer pays. Unpaid invoices, inventory, equipment purchases and loan payments can all use up cash while your income statement still shows a profit.' },
-  { q: 'How much do bookkeeping services cost?', a: 'Pricing depends on your transaction volume, payroll and filings, so every plan is scoped to your business. The first workflow call is free.' },
-  { q: 'Is my data secure?', a: 'Your data is stored on Microsoft Azure cloud infrastructure. The security section of our About page has the details.' },
-];
-
-// The FAQ list renders from the same array, so schema and visible text can't drift apart.
+// Built from the same arrays the page renders, so schema and visible text can't drift apart.
 const schema = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -75,337 +55,189 @@ const schema = {
       url: canonicalURL,
       provider: { '@id': `${site.url}/#organization` },
       areaServed: { '@type': 'Country', name: 'Canada' },
-      audience: { '@type': 'BusinessAudience', name: 'Small and medium-sized businesses' },
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
-        name: 'What we customize and automate',
-        itemListElement: customize.map((c) => ({
+        name: 'What we customize',
+        itemListElement: cust.map(([, name, text]) => ({
           '@type': 'Offer',
-          itemOffered: { '@type': 'Service', name: c.name, description: c.text },
+          itemOffered: { '@type': 'Service', name, description: text },
         })),
       },
     },
     {
       '@type': 'FAQPage',
-      '@id': `${canonicalURL}#faq`,
-      mainEntity: faqs.map((f) => ({
+      '@id': `${canonicalURL}#faqpage`,
+      mainEntity: faq.map(([q, a]) => ({
         '@type': 'Question',
-        name: f.q,
-        acceptedAnswer: { '@type': 'Answer', text: f.a },
+        name: q,
+        acceptedAnswer: { '@type': 'Answer', text: a },
       })),
     },
   ],
 };
 ---
 
-<BaseLayout
-  title="Automated Bookkeeping & Payroll Services"
-  description={description}
-  canonicalURL={canonicalURL}
->
+<BaseLayout title="Bookkeeping & Payroll Services" description={description} canonicalURL={canonicalURL}>
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
 
-  <!-- Hero -->
-  <section class="bk-hero" aria-labelledby="bk-h1">
-    <div class="container bk-split">
-      <div>
-        <span class="bk-tag">Bookkeeping &amp; payroll services</span>
-        <h1 id="bk-h1">Bookkeeping and payroll services that run the way your business does</h1>
-        <p class="bk-lead">
-          Every business works differently. We customize your bookkeeping and payroll around your process,
-          then automate it, so the routine work runs on its own and you only step in to review and approve.
-        </p>
-        <div class="bk-cta">
-          <a class="btn btn-primary" href={bookingHref}>Book a free workflow call</a>
-          <a class="btn btn-ghost" href="#how-it-works">See how it works</a>
-        </div>
-        <p class="bk-small">Canadian team · GST/HST, PST &amp; QST · Payroll with CPP, EI and CRA remittances</p>
-        <p class="bk-small">By Accountium Team · Updated <time datetime="2026-12-18">December 18, 2026</time></p>
-      </div>
-      <div class="bk-art"><GfxMonthlyClose /></div>
-    </div>
-  </section>
+<div class="page">
+<header class="hero"><div class="wrap">
+  <div>
+    <span class="tag">Bookkeeping &amp; payroll services</span>
+    <h1>Bookkeeping that runs the way your business does.</h1>
+    <p class="lead">Every business works differently. We customize your bookkeeping and payroll around your process, then automate it, so the routine work runs on its own and you only step in to review and approve.</p>
+    <div class="cta"><a class="btn pri" href="#book">Book a free workflow call</a><a class="btn sec" href="#how">See how it works</a></div>
+    <small>Canadian team · GST/HST, PST &amp; QST · Payroll with CPP, EI and CRA remittances</small>
+  </div>
+  <div class="art"><GfxMonthlyClose />
+</div>
+</div></header>
 
-  <!-- Definition + comparison -->
-  <section class="bk-sec bk-white" aria-labelledby="bk-what">
-    <div class="container bk-split bk-top">
-      <div>
-        <h2 id="bk-what">What are automated bookkeeping services?</h2>
-        <p class="bk-lead">
-          Automated bookkeeping services combine software that handles routine work, such as categorizing bank
-          transactions, capturing bills and preparing pay runs, with people who set it up and keep it accurate.
-          You review and approve instead of entering data.
-        </p>
-        <p class="bk-lead">
-          Off-the-shelf accounting makes everyone work the same way, so owners end up with workarounds,
-          spreadsheets on the side and late nights entering receipts. We do it the other way round: the system
-          adapts to you.
-        </p>
-      </div>
-      <table class="bk-cmp">
-        <caption class="bk-sr">Typical bookkeeping setup compared with Accountium</caption>
-        <thead><tr><th scope="col">Typical setup</th><th scope="col">With Accountium</th></tr></thead>
-        <tbody>
-          {comparison.map(([a, b]) => <tr><td>{a}</td><td>{b}</td></tr>)}
-        </tbody>
-      </table>
-    </div>
-  </section>
+<section class="prob"><div class="wrap">
+  <div>
+    <h2>Stop bending your business to fit the software.</h2>
+    <p class="lead" style="margin-top:16px">Off-the-shelf accounting makes everyone work the same way, so owners end up with workarounds, spreadsheets on the side and late nights entering receipts. We do it the other way round: the system adapts to you.</p>
+  </div>
+  <div class="cmp">
+    <div class="hd"><p>Typical setup</p><p>With Accountium</p></div>
+    <div><p class="no">One generic chart of accounts</p><p class="yes">Accounts, classes and job codes that match how you run things</p></div>
+    <div><p class="no">Every transaction categorized by hand</p><p class="yes">Bank rules that sort transactions automatically, your way</p></div>
+    <div><p class="no">Payroll rebuilt every pay period</p><p class="yes">Pay runs set up once with your schedules, rates and deductions</p></div>
+    <div><p class="no">Receipts piling up in email</p><p class="yes">Forward a bill by email and it lands in your bills inbox</p></div>
+    <div><p class="no">Reports that come too late to act on</p><p class="yes">Live reports built around the numbers you actually watch</p></div>
+  </div>
+</div></section>
 
-  <!-- How it works -->
-  <section class="bk-sec" id="how-it-works" aria-labelledby="bk-how">
-    <div class="container">
-      <span class="bk-tag">How it works</span>
-      <h2 id="bk-how">Your process, built in once, then automated</h2>
-      <div class="bk-panel">
-        <div class="bk-strip"><GfxWorkflowSteps /></div>
-        <ol class="bk-steps">
-          {steps.map((s) => <li><h3>{s.name}</h3><p>{s.text}</p></li>)}
-        </ol>
-      </div>
-    </div>
-  </section>
-
-  <!-- What we customize -->
-  <section class="bk-sec bk-flush" aria-labelledby="bk-custom">
-    <div class="container">
-      <span class="bk-tag">What we customize</span>
-      <h2 id="bk-custom">What’s included in our bookkeeping and payroll services</h2>
-      <div class="bk-grid">
-        {customize.map((c) => (
-          <div class="bk-card">
-            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={c.icon} />
-            <h3>{c.name}</h3>
-            <p>{c.text}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- Invoice faster -->
-  <section class="bk-sec bk-white" id="invoice-faster" aria-labelledby="bk-invoice">
-    <div class="container">
-      <span class="bk-tag">Invoice faster</span>
-      <h2 id="bk-invoice">How do you invoice faster and get paid sooner?</h2>
-      <p class="bk-lead">
-        Send the invoice the day the work is done, automate anything that repeats, and follow up on a schedule
-        instead of when you remember. These six habits do most of the work:
-      </p>
-      <ol class="bk-tips">
-        {invoiceTips.map((t) => <li><h3>{t.name}</h3><p>{t.text}</p></li>)}
+<section class="how" id="how"><div class="wrap">
+  <span class="tag">How it works</span>
+  <h2 style="margin-top:16px">Your process, built in once, then automated.</h2>
+  <div class="howcard">
+    <div class="txt">
+      <ol>
+        <li><span>1</span><div><h3>Show us your workflow</h3><p>A free call where we learn how money moves through your business: how you invoice, buy, pay staff and track jobs.</p></div></li>
+        <li><span>2</span><div><h3>We customize Accountium</h3><p>We set up your accounts, bank rules, invoice templates, payroll schedules and approvals to match, and bring your existing data across.</p></div></li>
+        <li class="hot"><span>3</span><div><h3>It runs automatically</h3><p>Transactions are categorized, bills captured, pay runs prepared and sales tax tracked every day, without you rekeying anything.</p></div></li>
+        <li><span>4</span><div><h3>You review and approve</h3><p>Check live reports, approve payroll and payments, and tell us when something changes. We adjust the automation as you grow.</p></div></li>
       </ol>
-      <p class="bk-callout">
-        <strong>One number to watch: days sales outstanding (DSO).</strong> It’s the average time customers take to
-        pay: unpaid invoices ÷ credit sales × days in the period. With $30,000 unpaid on $90,000 of sales over
-        90 days, your DSO is 30 days. If it’s climbing, customers are paying more slowly.
-      </p>
     </div>
-  </section>
+    <div class="pic"><GfxWorkflowSteps />
+</div>
+  </div>
+</div></section>
 
-  <!-- Cash flow -->
-  <section class="bk-sec" id="cash-flow" aria-labelledby="bk-cash">
-    <div class="container bk-split bk-top">
+<section style="padding-top:0"><div class="wrap">
+  <span class="tag">What we customize</span>
+  <h2 style="margin-top:16px">Bookkeeping and payroll, shaped around you.</h2>
+  <div class="grid">
+    {cust.map(([i, t, d]) => (
       <div>
-        <span class="bk-tag">Understanding cash flow</span>
-        <h2 id="bk-cash">How do you read a cash flow statement?</h2>
-        <p class="bk-lead">
-          A cash flow statement shows the cash that came into and went out of your business over a period. Your
-          income statement tells you whether you made a profit. The cash flow statement tells you whether you can
-          pay your bills. It has three parts:
-        </p>
-        <dl class="bk-dl">
-          <dt>Operating activities</dt>
-          <dd>Cash from everyday business: customer payments in, and suppliers, wages and taxes out. Over time, this should be positive.</dd>
-          <dt>Investing activities</dt>
-          <dd>Cash spent on, or received from selling, long-term assets such as vehicles and equipment.</dd>
-          <dt>Financing activities</dt>
-          <dd>Loans received and repaid, money owners put in, and dividends paid out.</dd>
-        </dl>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#0891b2" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={ic[i]} />
+        <h3>{t}</h3><p>{d}</p>
       </div>
-      <div class="bk-panel bk-ledger">
-        <h3>Example: a profitable month where operations lose cash</h3>
-        <table>
-          <caption class="bk-sr">Example monthly cash flow statement</caption>
-          <tbody>
-            <tr><th scope="row">Net income (profit)</th><td>$12,000</td></tr>
-            <tr><th scope="row">Increase in unpaid customer invoices</th><td>−$18,000</td></tr>
-            <tr><th scope="row">Increase in bills you haven’t paid yet</th><td>$4,000</td></tr>
-            <tr class="sub"><th scope="row">Cash from operating</th><td>−$2,000</td></tr>
-            <tr><th scope="row">Investing: new equipment</th><td>−$5,000</td></tr>
-            <tr><th scope="row">Financing: loan received</th><td>$10,000</td></tr>
-            <tr class="sub"><th scope="row">Net change in cash</th><td>$3,000</td></tr>
-          </tbody>
-        </table>
-        <p>
-          The bank balance went up, but only because of the loan. Day-to-day operations used $2,000, and the cause is
-          clear: $18,000 of sales hasn’t been collected yet. The fix here is faster invoicing, not more borrowing.
-        </p>
-      </div>
-    </div>
-  </section>
+    ))}
+  </div>
+</div></section>
 
-  <!-- Examples -->
-  <section class="bk-sec bk-sand" aria-labelledby="bk-ex">
-    <div class="container">
-      <span class="bk-tag">Examples</span>
-      <h2 id="bk-ex">What bookkeeping automation looks like day to day</h2>
-      <div class="bk-grid">
-        {examples.map((e) => (
-          <div class="bk-card"><span class="bk-who">{e.who}</span><h3>{e.name}</h3><p>{e.text}</p></div>
-        ))}
-      </div>
-      <p class="bk-small">Example scenarios to show the kind of setup we build.</p>
-    </div>
-  </section>
+<section class="ex"><div class="wrap">
+  <span class="tag">Examples</span>
+  <h2 style="margin-top:16px">What automation looks like day to day.</h2>
+  <div class="exs">
+    {exs.map(([k, t, d]) => <div><b>{k}</b><h3>{t}</h3><p>{d}</p></div>)}
+  </div>
+  <p class="note">Example scenarios to show the kind of setup we build.</p>
+</div></section>
 
-  <!-- FAQ -->
-  <section class="bk-sec bk-white" id="faq" aria-labelledby="bk-faq">
-    <div class="container bk-split bk-top bk-faq">
-      <h2 id="bk-faq">Questions owners ask us</h2>
-      <div>
-        {faqs.map((f) => <details><summary><h3>{f.q}</h3></summary><p>{f.a}</p></details>)}
-      </div>
-    </div>
-  </section>
+<section class="faq"><div class="wrap">
+  <h2>Questions owners ask us.</h2>
+  <div id="faq">
+    {faq.map(([q, a]) => <details><summary>{q}</summary><p set:html={a.replace('Security page', '<a href="/about/#security">Security page</a>')} /></details>)}
+  </div>
+</div></section>
 
-  <!-- Related -->
-  <section class="bk-sec" aria-labelledby="bk-related">
-    <div class="container">
-      <h2 id="bk-related">Related resources</h2>
-      <ul class="bk-links">
-        <li><a href="/resources/services/">Accounting services</a>: full accounting, corporate tax and consulting, done for you.</li>
-        <li><a href="/payroll-software/">Payroll software</a>: scheduling, clock-in, remittances, T4s and ROEs.</li>
-        <li><a href="/payroll-compliance-canada/">Payroll compliance in Canada</a>: CPP, EI and income tax rules for employers.</li>
-        <li><a href="/resources/year-end-bookkeeping-checklist-canada/">Year-end bookkeeping checklist</a>: close your books cleanly.</li>
-        <li><a href="/about/#security">Security</a>: how your data is protected.</li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <section class="bk-sec bk-end" aria-labelledby="bk-end">
-    <div class="container">
-      <h2 id="bk-end">Tell us how your business works. We’ll automate the rest.</h2>
-      <p>Book a free 30-minute workflow call. We’ll map your process and show you what can run automatically.</p>
-      <a class="btn" href={bookingHref}>Book a free workflow call</a>
-      <p class="bk-small">office@myaccountium.com</p>
-    </div>
-  </section>
+<section class="end" id="book"><div class="wrap">
+  <h2>Tell us how your business works. We'll automate the rest.</h2>
+  <p>Book a free 30-minute workflow call. We'll map your process and show you what can run automatically.</p>
+  <a class="btn" href={bookingHref}>Book a free workflow call</a>
+  <small>Surrey, BC · office@myaccountium.com</small>
+</div></section>
+</div>
 </BaseLayout>
 
 <style>
-  .bk-hero {
-    padding: calc(var(--header-height) + var(--space-16)) 0 var(--space-16);
-  }
-  .bk-sec { padding: 72px 0; scroll-margin-top: var(--header-height); }
-  .bk-flush { padding-top: 0; }
-  .bk-white { background: var(--color-surface); border-block: 1px solid var(--color-border); }
-  .bk-sand { background: #f4f1ec; border-block: 1px solid #e6e1d8; }
+@font-face{font-family:'DM Mono';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/dm-mono-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'DM Mono';font-style:normal;font-weight:500;font-display:swap;src:url('/fonts/dm-mono-latin-500-normal.woff2') format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:800;font-display:swap;src:url('/fonts/inter-latin-800-normal.woff2') format('woff2')}
+.page :global(*){min-width:0}
+.page{--bg:#eef6f7;--card:#ffffff;--sand:#f4f1ec;--ink:#0f2a44;--muted:#5b6b7d;--teal:#0891b2;--teal-d:#0e7490;--line:#dbe7ea;--tint:#dff1f5;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+h1,h2,h3{color:inherit;line-height:1.1;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(28px,4vw,40px);font-weight:800}
+h3{font-size:19px;font-weight:700}
+p{margin:0;max-width:none;color:inherit}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.tag{display:inline-block;font:500 13px/1 "DM Mono",Consolas,monospace;color:var(--teal-d);background:var(--tint);padding:7px 11px;border-radius:6px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:10px;font-weight:700;text-decoration:none;font-size:16px}
+.btn.pri{background:var(--teal-d);color:#fff}.btn.pri:hover{background:#0b5f75}
+.btn.sec{border:1.5px solid #b9dbe3;color:var(--teal-d);background:#fff}
+.btn:focus-visible{outline:3px solid #7cc9db;outline-offset:2px}
+section{padding:72px 0}
+.lead{color:var(--muted);font-size:18px;max-width:640px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.hero{padding:calc(var(--header-height) + 56px) 0 64px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;align-items:center}
+.hero h1{font-size:clamp(36px,5.2vw,54px);font-weight:800;margin:18px 0 18px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 18px}
+.hero small{color:var(--muted);font-size:14px}
+.art{border-radius:18px;overflow:hidden;border:1px solid #e6e1d8;box-shadow:0 20px 50px -30px rgba(15,42,68,.35)}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.prob{background:#fff;border-block:1px solid var(--line)}
+.prob .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:48px;align-items:start}
+.cmp{display:grid;gap:14px}
+.cmp div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.cmp p{padding:16px 18px;border-radius:12px;font-size:16px}
+.cmp .no{background:var(--sand);color:#6b5f52}
+.cmp .yes{background:var(--tint);color:var(--ink);font-weight:600}
+.cmp .hd p{background:none;padding:0 18px;font-size:13px;font-weight:700;color:var(--muted)}
+@media(max-width:900px){.prob .wrap{grid-template-columns:minmax(0,1fr)}}
+.how .howcard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-top:36px}
+.how .txt{padding:40px}
+.how ol{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:20px}
+.how li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px}
+.how li span{width:36px;height:36px;border-radius:50%;background:var(--tint);color:var(--teal-d);display:grid;place-items:center;font-weight:700;font-size:15px}
+.how li.hot span{background:var(--teal-d);color:#fff}
+.how li p{color:var(--muted);font-size:16px;margin-top:3px}
+.how .pic{background:var(--sand);display:flex;align-items:center;padding:24px}
+@media(max-width:900px){.how .howcard{grid-template-columns:minmax(0,1fr)}.how .txt{padding:28px}}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+.grid div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px}
+.grid svg{display:block;width:28px;height:28px;margin-bottom:16px}
+.grid p{color:var(--muted);font-size:16px;margin-top:8px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}}
+.ex{background:var(--sand);border-block:1px solid #e6e1d8}
+.exs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+.exs div{background:#fff;border-radius:16px;padding:24px;border:1px solid #e6e1d8}
+.exs b{display:block;font:500 13px/1 "DM Mono",Consolas,monospace;color:var(--teal-d);margin-bottom:12px}
+.exs p{font-size:16px;color:var(--muted);margin-top:8px}
+.note{font-size:13px;color:var(--muted);margin-top:16px}
+@media(max-width:900px){.exs{grid-template-columns:minmax(0,1fr)}}
+.faq{background:#fff;border-top:1px solid var(--line)}
+.faq .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:48px}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:28px}
+summary::after{content:"+";color:var(--teal-d);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin-top:10px;font-size:16px}
+@media(max-width:900px){.faq .wrap{grid-template-columns:minmax(0,1fr)}}
+.end{background:var(--teal-d);color:#fff;text-align:center}
+.end h2{color:#fff;max-width:760px;margin:0 auto}
+.end p{color:#cdeef5;max-width:600px;margin:16px auto 28px;font-size:18px}
+.end .btn{background:#fff;color:var(--teal-d)}
+.end small{display:block;margin-top:18px;color:#cdeef5;font-size:14px}
 
-  .bk-split {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-    gap: var(--space-12);
-    align-items: center;
-  }
-  .bk-top { align-items: start; }
-
-  h1, h2, h3 { color: var(--color-text-primary); text-wrap: balance; }
-  h1 { font-size: clamp(2rem, 4.2vw, 3rem); font-weight: 700; line-height: 1.12; letter-spacing: -0.03em; margin: var(--space-4) 0; }
-  h2 { font-size: var(--text-2xl); font-weight: 700; line-height: 1.18; letter-spacing: -0.03em; }
-  h3 { font-size: 1.125rem; font-weight: 700; line-height: 1.35; }
-
-  .bk-tag {
-    display: inline-block;
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    font-weight: 500;
-    color: var(--color-accent-hover);
-    background: var(--color-accent-dim);
-    padding: 5px 11px;
-    border-radius: var(--radius-sm);
-  }
-  .bk-tag + h2 { margin-top: var(--space-4); }
-  .bk-lead { color: var(--color-text-secondary); line-height: 1.7; max-width: 66ch; margin-top: var(--space-4); }
-  .bk-small { color: var(--color-text-muted); font-size: 0.875rem; margin-top: var(--space-3); }
-  .bk-cta { display: flex; flex-wrap: wrap; gap: var(--space-3); margin: var(--space-6) 0 var(--space-4); }
-  .bk-art { border-radius: 18px; overflow: hidden; border: 1px solid #e6e1d8; box-shadow: 0 20px 50px -30px rgba(15, 42, 68, 0.35); }
-
-  .bk-cmp { width: 100%; border-collapse: separate; border-spacing: var(--space-3); table-layout: fixed; }
-  .bk-cmp th { text-align: left; font-size: 0.85rem; color: var(--color-text-muted); padding: 0 var(--space-4); }
-  .bk-cmp td { padding: var(--space-4); border-radius: 12px; font-size: 0.97rem; line-height: 1.5; vertical-align: top; }
-  .bk-cmp td:first-child { background: #f4f1ec; color: #6b5f52; }
-  .bk-cmp td:last-child { background: #dff1f5; color: var(--color-text-primary); font-weight: 600; }
-
-  .bk-panel { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 18px; overflow: hidden; margin-top: var(--space-8); }
-  .bk-strip { background: #f4f1ec; padding: var(--space-6); }
-  .bk-strip > :global(*) { max-width: 860px; margin-inline: auto; }
-
-  .bk-steps, .bk-tips { list-style: none; counter-reset: n; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8); }
-  .bk-steps { padding: var(--space-8); }
-  .bk-tips { margin: var(--space-8) 0; }
-  .bk-steps li, .bk-tips li { counter-increment: n; position: relative; padding-left: 52px; }
-  .bk-steps li::before, .bk-tips li::before {
-    content: counter(n);
-    position: absolute; left: 0; top: 0;
-    width: 36px; height: 36px; border-radius: 50%;
-    display: grid; place-items: center;
-    background: #dff1f5; color: var(--color-accent-hover); font-weight: 700; font-size: 0.95rem;
-  }
-  .bk-steps p, .bk-tips p, .bk-card p { color: var(--color-text-secondary); font-size: 1rem; line-height: 1.6; margin-top: var(--space-1); }
-
-  .bk-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); margin-top: var(--space-8); }
-  .bk-card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 16px; padding: var(--space-6); }
-  .bk-card svg { color: var(--color-accent); margin-bottom: var(--space-3); }
-  .bk-who { display: block; font-family: var(--font-mono); font-size: 0.8rem; color: var(--color-accent-hover); margin-bottom: var(--space-2); }
-
-  .bk-callout { max-width: none; background: var(--color-accent-dim); border-radius: 12px; padding: var(--space-6); color: var(--color-text-secondary); line-height: 1.65; }
-  .bk-callout strong { color: var(--color-text-primary); }
-
-  .bk-dl { margin-top: var(--space-6); }
-  .bk-dl dt { font-weight: 700; color: var(--color-text-primary); }
-  .bk-dl dd { margin: 2px 0 var(--space-4); color: var(--color-text-secondary); line-height: 1.6; }
-
-  .bk-ledger { padding: var(--space-6); margin-top: 0; }
-  .bk-ledger table { width: 100%; border-collapse: collapse; margin: var(--space-4) 0; }
-  .bk-ledger th, .bk-ledger td { padding: 10px 0; border-bottom: 1px solid var(--color-border); font-size: 0.95rem; }
-  .bk-ledger th { text-align: left; font-weight: 400; color: var(--color-text-secondary); padding-right: var(--space-4); }
-  .bk-ledger td { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--color-text-primary); }
-  .bk-ledger .sub th, .bk-ledger .sub td { font-weight: 700; color: var(--color-text-primary); }
-  .bk-ledger p { color: var(--color-text-secondary); line-height: 1.65; font-size: 0.97rem; }
-
-  .bk-faq { grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); }
-  details { border-bottom: 1px solid var(--color-border); padding: var(--space-4) 0; }
-  summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); min-height: 32px; }
-  summary::-webkit-details-marker { display: none; }
-  summary::after { content: '+'; color: var(--color-accent); font-size: 1.4rem; line-height: 1; }
-  details[open] summary::after { content: '–'; }
-  details p { color: var(--color-text-secondary); line-height: 1.65; margin-top: var(--space-2); }
-
-  .bk-links { padding-left: 1.2em; margin-top: var(--space-4); color: var(--color-text-secondary); line-height: 2; }
-  .bk-links a { text-decoration: underline; text-underline-offset: 2px; }
-
-  .bk-end { background: #0e7490; text-align: center; margin-bottom: calc(var(--space-24) * -1); }
-  .bk-end h2 { color: #fff; max-width: 24ch; margin-inline: auto; }
-  .bk-end p { color: #d9f2f7; max-width: 56ch; margin: var(--space-4) auto var(--space-6); line-height: 1.6; }
-  .bk-end .btn { background: #fff; color: #0e7490; }
-  .bk-end .bk-small { margin-bottom: 0; }
-
-  .bk-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-
-  @media (max-width: 900px) {
-    .bk-split, .bk-faq { grid-template-columns: minmax(0, 1fr); gap: var(--space-8); }
-    .bk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-  @media (max-width: 620px) {
-    .bk-hero { padding-top: calc(var(--header-height) + 88px); }
-    .bk-sec { padding: 52px 0; }
-    .bk-flush { padding-top: 0; }
-    .bk-grid, .bk-steps, .bk-tips { grid-template-columns: minmax(0, 1fr); }
-    .bk-steps { padding: var(--space-6); }
-    .bk-strip { padding: var(--space-3); }
-    .bk-cmp { border-spacing: 6px; }
-    .bk-cmp td { padding: var(--space-3); font-size: 0.9rem; }
-  }
+/* site integration: fixed header, footer gap, inline link in the FAQ */
+section[id]{scroll-margin-top:var(--header-height)}
+.end{margin-bottom:calc(var(--space-24) * -1)}
+details :global(a){color:var(--teal-d);text-decoration:underline}
+@media(max-width:620px){.hero{padding-top:calc(var(--header-height) + 84px)}}
 </style>
