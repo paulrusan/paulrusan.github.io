@@ -175,6 +175,7 @@ const faqSchema = {
             <li>Flags for missing punches, short hours and edited entries</li>
             <li>Every edit logged with who changed it and when</li>
           </ul>
+          <a href="/payroll-software/time-and-attendance/" class="pay-more">Explore time &amp; attendance &rarr;</a>
         </div>
         <div class="pay-media pay-media--stack">
           <figure class="pay-shot">
@@ -656,6 +657,18 @@ const faqSchema = {
     font-weight: 700;
     flex-shrink: 0;
   }
+
+  .pay-more {
+    display: inline-block;
+    margin-top: var(--space-6);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-accent);
+    border-bottom: 2px solid var(--color-accent);
+    padding-bottom: 2px;
+  }
+
+  .pay-more:hover { color: var(--color-text-primary); }
 
   /* ── Screenshots ────────────────────────────────────────── */
   .pay-media {

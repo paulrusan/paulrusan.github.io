@@ -1,0 +1,785 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site } from '../../data/site';
+import CTASection from '../../components/CTASection.astro';
+
+const canonicalURL = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site).href;
+
+const faqs = [
+  {
+    q: 'Can employees clock in from their phone?',
+    a: 'Yes. When a schedule is set to employee self-tracking, staff clock in and out themselves and receive reminder emails before their shift and if they miss a punch.',
+  },
+  {
+    q: 'What happens if someone forgets to clock in or out?',
+    a: "They get a reminder email a set number of minutes after the missed punch. If it's still missing, the shift is flagged as Missing on the attendance board, and an admin can enter the correct times before approving.",
+  },
+  {
+    q: 'Can a manager change a clock-in time?',
+    a: 'Yes. Admins can edit a punch or enter times for a missed day. The change is marked Edited and the record shows what was entered, by whom and when.',
+  },
+  {
+    q: 'Can I track attendance without employees clocking in?',
+    a: 'Yes. Choose "Admin enters times" for the company or for a single schedule. You type the in and out times yourself, and no links or reminders are sent to staff.',
+  },
+  {
+    q: 'How do I decide who is late?',
+    a: 'You set the thresholds in minutes. For example, green up to 5 minutes, amber up to 15 and red beyond that. Every clock-in is coloured using your rules.',
+  },
+  {
+    q: 'Is time and attendance an extra cost?',
+    a: "No. Scheduling, attendance, GPS clock-in and payroll are all part of Accountium's single all-inclusive price.",
+  },
+];
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "serviceType": "Time and Attendance Software",
+  "name": "Accountium Time & Attendance",
+  "description": "Time and attendance tracking built into Accountium Payroll: clock-ins checked against the schedule and work location, flags for late and missing shifts, and approved hours that flow straight into payroll.",
+  "provider": { "@type": "Organization", "name": "Accountium", "url": site.url },
+  "areaServed": "CA",
+  "url": canonicalURL
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map((f) => ({
+    "@type": "Question",
+    "name": f.q,
+    "acceptedAnswer": { "@type": "Answer", "text": f.a }
+  }))
+};
+---
+
+<BaseLayout
+  title="Time and Attendance Software for Canada"
+  breadcrumbName="Time & Attendance"
+  description="Track employee clock-ins against the schedule, catch late and missing shifts, verify location, then approve hours and run payroll in one system."
+  canonicalURL={canonicalURL}
+>
+
+  <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+
+  <!-- ── Hero ──────────────────────────────────────────────── -->
+  <section class="ta-hero" aria-label="Time and attendance software">
+    <div class="container">
+      <nav class="ta-crumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a> <span aria-hidden="true">&rsaquo;</span>
+        <a href="/payroll-software/">Payroll Software</a> <span aria-hidden="true">&rsaquo;</span>
+        <span aria-current="page">Time &amp; Attendance</span>
+      </nav>
+
+      <div class="ta-hero-inner">
+        <span class="section-label">Time &amp; attendance &middot; Part of Accountium Payroll</span>
+        <h1>Time and attendance software<br /><span>that feeds straight into payroll</span></h1>
+        <p class="ta-lead">
+          See who clocked in, who was late and who never showed — for every shift on the schedule. Fix gaps,
+          approve the hours and run payroll from them, without a single timesheet changing hands.
+        </p>
+        <div class="ta-hero-ctas">
+          <a href={site.appUrl} class="btn btn-primary" target="_blank" rel="noopener noreferrer">Try Accountium</a>
+          <a href="/contact/" class="btn btn-ghost">Talk to our team</a>
+        </div>
+      </div>
+
+      <figure class="ta-shot ta-hero-shot">
+        <figcaption class="ta-shot-bar"><span></span><span></span><span></span><em>Payroll &rsaquo; Attendance &middot; One employee's week</em></figcaption>
+        <img src="/images/payroll/attendance-week.webp" width="1369" height="574" fetchpriority="high"
+             alt="One employee's week in Accountium attendance: scheduled 9 to 5 shifts against actual clock-in and clock-out times with early, late and over badges, paid hours including overtime, edit notes and paid status" />
+      </figure>
+      <p class="ta-cap">Early, late and overtime spotted automatically — every change logged, every shift marked paid.</p>
+    </div>
+  </section>
+
+  <!-- ── How it works ──────────────────────────────────────── -->
+  <section class="ta-section ta-section--alt" aria-labelledby="how-heading">
+    <div class="container">
+      <div class="ta-center">
+        <h2 id="how-heading">How attendance works in Accountium</h2>
+        <p>Attendance starts from the schedule, so there's nothing to set up twice.</p>
+      </div>
+      <ol class="ta-steps">
+        <li><b>1</b><h3>Schedule the shifts</h3><p>Build the week in the Schedule Builder and choose how attendance is tracked.</p></li>
+        <li><b>2</b><h3>Staff clock in &amp; out</h3><p>Employees punch in themselves, or an admin enters the times.</p></li>
+        <li><b>3</b><h3>Review the flags</h3><p>Late, missing and short shifts are highlighted before anyone gets paid.</p></li>
+        <li><b>4</b><h3>Approve &amp; pay</h3><p>Approve the hours and run payroll straight from them.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ── Two modes ─────────────────────────────────────────── -->
+  <section class="ta-section" aria-labelledby="modes-heading">
+    <div class="container">
+      <div class="ta-center">
+        <h2 id="modes-heading">Two ways to track time — pick per schedule</h2>
+        <p>Set a company default, then change it for any schedule in the Schedule Builder.</p>
+      </div>
+      <div class="ta-modes">
+        <div class="ta-mode ta-mode--us">
+          <span class="ta-tag">Most popular</span>
+          <h3>Employees self-track</h3>
+          <p>Staff clock in and out themselves. Accountium keeps them on track with reminder emails and records where each clock-in happened.</p>
+          <ul class="ta-check-list">
+            <li>Reminder email before the shift starts</li>
+            <li>Reminder if they miss a clock-in or clock-out</li>
+            <li>Each clock-in checked against the work location's address</li>
+            <li>The postal code they clocked in from is recorded</li>
+          </ul>
+        </div>
+        <div class="ta-mode">
+          <h3>Admin enters times</h3>
+          <p>A manager types each person's in and out times on the Attendance page. No links or reminders are sent to staff.</p>
+          <ul class="ta-check-list">
+            <li>Ideal for small teams or paper sign-in sheets</li>
+            <li>Enter a whole day in one step, or edit a single punch</li>
+            <li>Every entry logged with who entered it and when</li>
+            <li>Same flags, approvals and payroll as self-tracking</li>
+          </ul>
+        </div>
+      </div>
+      <figure class="ta-shot ta-modes-shot">
+        <figcaption class="ta-shot-bar"><span></span><span></span><span></span><em>Payroll &rsaquo; Setup &middot; Attendance tracking</em></figcaption>
+        <img src="/images/payroll/tracking-settings.webp" width="737" height="539" loading="lazy" decoding="async"
+             alt="Attendance tracking settings in Accountium with a choice between employee self-tracking and admin-entered times, lateness colour thresholds, time zone and reminder email timing" />
+      </figure>
+    </div>
+  </section>
+
+  <!-- ── Daily records ─────────────────────────────────────── -->
+  <section class="ta-section ta-section--alt">
+    <div class="container">
+      <div class="ta-row">
+        <div class="ta-body">
+          <div class="ta-num">Daily clock records</div>
+          <h2>Every shift, every punch, in one table</h2>
+          <p>Open any employee to see each day of the schedule: what was planned, when they actually clocked in and out, and how many hours will be paid.</p>
+          <ul class="ta-check-list">
+            <li>Scheduled time next to actual clock-in and clock-out</li>
+            <li><span><b>On time</b>, <b>early</b>, <b>late</b>, <b>over</b> and <b>Missing</b> badges on every punch</span></li>
+            <li>Paid hours per day, with extra or missing hours shown (+2h, −2h)</li>
+            <li>Location column for clock-ins made on site</li>
+            <li><span><b>Enter times</b> for a missed day, or <b>Edit</b> a punch</span></li>
+            <li><span><b>Exclude</b> a shift so it isn't counted</span></li>
+          </ul>
+        </div>
+        <figure class="ta-shot ta-media--full">
+          <figcaption class="ta-shot-bar"><span></span><span></span><span></span><em>Payroll &rsaquo; Attendance &middot; Employee detail</em></figcaption>
+          <img src="/images/payroll/clock-records.webp" width="1369" height="425" loading="lazy" decoding="async"
+               alt="Employee attendance detail in Accountium with dates, scheduled hours, clocked in and out times, missing badges, pay hours, Exclude and Enter times buttons" />
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Flags ─────────────────────────────────────────────── -->
+  <section class="ta-section">
+    <div class="container">
+      <div class="ta-row">
+        <div class="ta-body">
+          <div class="ta-num">Flags</div>
+          <h2>Problems stand out before payday</h2>
+          <p>Each schedule rolls up into one row per employee, with flags for anything that needs a second look. You fix it once, before the pay run, instead of correcting a paycheque later.</p>
+          <ul class="ta-check-list">
+            <li><span><b>Missing</b> — scheduled shifts with no clock-in or clock-out</span></li>
+            <li><span><b>Under</b> and <b>Off schedule</b> — hours or punches that don't match the plan</span></li>
+            <li><span><b>Edited</b> — punches changed by an admin, with a full history</span></li>
+            <li><span><b>Link not sent</b> — self-tracking that hasn't started yet</span></li>
+            <li>Shift count, scheduled hours and paid hours per employee</li>
+            <li>Totals for the whole schedule at the bottom</li>
+          </ul>
+        </div>
+        <figure class="ta-shot ta-media--full">
+          <figcaption class="ta-shot-bar"><span></span><span></span><span></span><em>Payroll &rsaquo; Attendance &middot; Flags</em></figcaption>
+          <img src="/images/payroll/attendance-flags.webp" width="1369" height="275" loading="lazy" decoding="async"
+               alt="Attendance summary in Accountium flagging missing punches, hours under schedule and edited entries for each employee" />
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Your rules ────────────────────────────────────────── -->
+  <section class="ta-section ta-section--alt">
+    <div class="container">
+      <div class="ta-row">
+        <div class="ta-body">
+          <div class="ta-num">Your rules</div>
+          <h2>Lateness, reminders and paid hours — set once</h2>
+          <p>Decide what counts as late, when reminders go out and how attendance turns into paid hours. Every schedule follows the same rules.</p>
+          <ul class="ta-check-list">
+            <li><span><b>Lateness colours</b> — green, amber and red thresholds in minutes</span></li>
+            <li><span><b>Time zone</b> — every Canadian zone, Newfoundland to Pacific</span></li>
+            <li><span><b>Reminder timing</b> — minutes before a shift, or after a missed punch</span></li>
+            <li><span><b>Unpaid breaks</b> — deducted automatically on longer shifts</span></li>
+            <li><span><b>Daily and weekly overtime</b> — whichever gives more overtime</span></li>
+          </ul>
+          <!-- TODO: link "How overtime and breaks are calculated →" to /payroll-software/overtime-pay-rules/ once that page exists -->
+        </div>
+        <figure class="ta-shot ta-shot--narrow">
+          <figcaption class="ta-shot-bar"><span></span><span></span><span></span><em>Payroll &rsaquo; Setup &middot; Attendance</em></figcaption>
+          <img src="/images/payroll/pay-rules.webp" width="748" height="690" loading="lazy" decoding="async"
+               alt="Attendance settings in Accountium with lateness colour thresholds, time zone, reminder emails, unpaid break and daily and weekly overtime" />
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Approve & pay ─────────────────────────────────────── -->
+  <section class="ta-section">
+    <div class="container">
+      <div class="ta-row">
+        <div class="ta-body">
+          <div class="ta-num">Approve &amp; pay</div>
+          <h2>Approve the hours. Run payroll from them.</h2>
+          <p>The attendance board shows every schedule and where it stands. When a schedule ends, review it, approve it and run payroll — the approved hours flow straight into the pay run.</p>
+          <!-- TODO: link "See how payroll runs →" to /payroll-software/run-payroll/ once that page exists -->
+          <ul class="ta-check-list">
+            <li><span>Schedules grouped as <b>Needs approval</b>, <b>Still running</b>, <b>Upcoming</b> or approved</span></li>
+            <li><span><b>Approve</b> a whole schedule in one click, with <b>Undo</b></span></li>
+            <li><span><b>Run payroll</b> directly from the approved schedule</span></li>
+            <li><span>Each shift marked <b>Paid</b> or <b>Not paid</b></span></li>
+            <li>Approver's name and time recorded for every schedule</li>
+            <li>Filter by employee, status, schedule or year</li>
+          </ul>
+        </div>
+        <figure class="ta-shot ta-media--full">
+          <figcaption class="ta-shot-bar"><span></span><span></span><span></span><em>Payroll &rsaquo; Attendance</em></figcaption>
+          <img src="/images/payroll/attendance.webp" width="1386" height="403" loading="lazy" decoding="async"
+               alt="Attendance board in Accountium with schedule counts, a week of shifts ready to approve and Approve and Run payroll buttons" />
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── GPS clock-in ──────────────────────────────────────── -->
+  <section class="ta-section ta-section--alt" aria-labelledby="gps-heading">
+    <div class="container">
+      <div class="ta-gps">
+        <div>
+          <div class="ta-num ta-num--light">GPS clock-in</div>
+          <h2 id="gps-heading">Proof they were on site</h2>
+          <p>A manager sets the address for each work area. When an employee clocks in, Accountium records whether they were at that location, plus the postal code they actually clocked in from — so off-site punches are caught before you approve.</p>
+          <!-- TODO: add "Explore GPS clock-in" button to /payroll-software/gps-time-clock/ once that page exists -->
+        </div>
+        <ul class="ta-check-list ta-check-list--light">
+          <li>Built for multi-site, field and mobile teams</li>
+          <li>Location result on every clock-in</li>
+          <li>Visible on the attendance record before approval</li>
+          <li>No extra app or add-on fee</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Why inside payroll ────────────────────────────────── -->
+  <section class="ta-section" aria-labelledby="why-heading">
+    <div class="container">
+      <div class="ta-center">
+        <h2 id="why-heading">Why attendance belongs inside payroll</h2>
+        <p>Separate time-clock apps make you export hours, re-check them and type them into payroll. Accountium skips all of that.</p>
+      </div>
+      <div class="ta-compare">
+        <div class="ta-compare-col">
+          <h3>Separate time clock app</h3>
+          <ol>
+            <li>Schedule in one tool</li>
+            <li>Clock in with another</li>
+            <li>Export timesheets</li>
+            <li>Re-enter hours in payroll</li>
+            <li>Pay a per-user fee for each</li>
+          </ol>
+          <p class="ta-compare-sum">Hours typed twice. Errors found after payday.</p>
+        </div>
+        <div class="ta-compare-col ta-compare-col--us">
+          <h3>Accountium</h3>
+          <ol>
+            <li>Attendance starts from the schedule</li>
+            <li>Flags caught before approval</li>
+            <li>Approved hours go straight to the pay run</li>
+            <li>Payroll posts to your books</li>
+            <li>Included in one all-inclusive price</li>
+          </ol>
+          <p class="ta-compare-sum">Hours entered once. Payroll done right.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FAQ ───────────────────────────────────────────────── -->
+  <section class="ta-section ta-section--alt" aria-labelledby="faq-heading">
+    <div class="container">
+      <div class="ta-center"><h2 id="faq-heading">Common questions</h2></div>
+      <div class="ta-faq">
+        {faqs.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Related ───────────────────────────────────────────── -->
+  <section class="ta-section" aria-labelledby="related-heading">
+    <div class="container">
+      <div class="ta-center"><h2 id="related-heading">Explore more of Accountium Payroll</h2></div>
+      <div class="ta-related">
+        <a href="/payroll-software/"><small>Overview</small><b>All payroll features</b></a>
+        <a href="/payroll-compliance-canada/"><small>Guide</small><b>Payroll Compliance in Canada</b></a>
+        <a href="/resources/accounting-software-with-payroll-included/"><small>Guide</small><b>Accounting Software with Payroll Included</b></a>
+      </div>
+    </div>
+  </section>
+
+  <CTASection
+    headline="Stop chasing timesheets"
+    subline="Schedule the week, let staff clock in, approve the hours and run payroll — all in Accountium."
+    ctaLabel="Try Accountium"
+    ctaHref={site.appUrl}
+    secondaryLabel="Talk to our team"
+    secondaryHref="/contact/"
+  />
+
+</BaseLayout>
+
+<style>
+  .container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 var(--space-8);
+  }
+
+  /* ── Hero ───────────────────────────────────────────────── */
+  .ta-hero {
+    padding-top: calc(var(--header-height) + var(--space-8));
+    padding-bottom: var(--space-16);
+    background:
+      radial-gradient(ellipse 70% 50% at 50% -5%, rgba(8, 145, 178, 0.07) 0%, transparent 60%),
+      var(--color-bg);
+  }
+
+  .ta-crumbs {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-8);
+  }
+
+  .ta-crumbs a {
+    color: var(--color-text-secondary);
+    transition: color var(--duration-fast);
+  }
+
+  .ta-crumbs a:hover { color: var(--color-accent); }
+  .ta-crumbs span { margin: 0 4px; }
+  .ta-crumbs [aria-current] { margin: 0; color: var(--color-text-primary); }
+
+  .ta-hero-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .ta-hero-inner h1 {
+    font-size: var(--text-3xl);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    margin: var(--space-4) 0 var(--space-6);
+  }
+
+  .ta-hero-inner h1 span { color: var(--color-accent); }
+
+  .ta-lead {
+    font-size: var(--text-lg);
+    color: var(--color-text-secondary);
+    line-height: 1.7;
+    max-width: 62ch;
+    margin: 0 auto var(--space-8);
+  }
+
+  .ta-hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-4);
+    margin-bottom: var(--space-12);
+  }
+
+  .ta-cap {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    text-align: center;
+    margin-top: var(--space-3);
+  }
+
+  /* ── Sections ───────────────────────────────────────────── */
+  .ta-section { padding: var(--space-16) 0; }
+  .ta-section--alt { background: rgba(8, 145, 178, 0.03); }
+
+  .ta-center {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto var(--space-12);
+  }
+
+  .ta-center h2,
+  .ta-body h2 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: var(--space-3);
+  }
+
+  .ta-center p {
+    color: var(--color-text-secondary);
+    line-height: 1.7;
+  }
+
+  .ta-row {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--space-8);
+  }
+
+  .ta-body { max-width: 640px; }
+
+  .ta-body > p {
+    color: var(--color-text-secondary);
+    line-height: 1.7;
+    margin: 0 auto var(--space-6);
+  }
+
+  .ta-num {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--color-accent);
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: var(--space-3);
+  }
+
+  .ta-check-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+    max-width: 560px;
+  }
+
+  .ta-check-list li {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 8px;
+    text-align: left;
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+  }
+
+  .ta-check-list li::before {
+    content: '\2713';
+    color: var(--color-accent);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .ta-check-list b { color: var(--color-text-primary); }
+
+  /* ── Screenshots ────────────────────────────────────────── */
+  .ta-shot {
+    width: 100%;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--color-surface);
+    box-shadow: var(--shadow-md);
+  }
+
+  .ta-media--full { max-width: 960px; }
+  .ta-shot--narrow { max-width: 480px; margin: 0 auto; }
+  .ta-modes-shot { max-width: 740px; margin: var(--space-12) auto 0; }
+
+  .ta-shot-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    background: var(--color-text-primary);
+  }
+
+  .ta-shot-bar span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+  }
+
+  .ta-shot-bar em {
+    font-style: normal;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: var(--text-xs);
+    margin-left: 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ta-shot img { width: 100%; height: auto; display: block; }
+
+  /* ── How it works ───────────────────────────────────────── */
+  .ta-steps {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-4);
+  }
+
+  .ta-steps li {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-6);
+  }
+
+  .ta-steps b {
+    display: flex;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    color: #fff;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: var(--space-4);
+  }
+
+  .ta-steps h3 {
+    font-size: var(--text-base);
+    font-weight: 700;
+    margin-bottom: var(--space-2);
+  }
+
+  .ta-steps p {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+  }
+
+  /* ── Modes ──────────────────────────────────────────────── */
+  .ta-modes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-6);
+  }
+
+  .ta-mode {
+    position: relative;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-8);
+  }
+
+  .ta-mode--us {
+    border: 1.5px solid var(--color-accent);
+    background: var(--color-accent-dim);
+  }
+
+  .ta-tag {
+    position: absolute;
+    top: -12px;
+    left: var(--space-8);
+    background: var(--color-accent);
+    color: #fff;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: var(--radius-full);
+  }
+
+  .ta-mode h3 {
+    font-size: var(--text-lg);
+    font-weight: 700;
+    margin-bottom: var(--space-3);
+  }
+
+  .ta-mode > p {
+    color: var(--color-text-secondary);
+    font-size: var(--text-sm);
+    line-height: 1.7;
+    margin-bottom: var(--space-4);
+  }
+
+  .ta-mode .ta-check-list { align-items: flex-start; }
+
+  /* ── GPS ────────────────────────────────────────────────── */
+  .ta-gps {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: var(--space-12);
+    align-items: center;
+    background: var(--color-text-primary);
+    border-radius: var(--radius-lg);
+    padding: var(--space-12);
+  }
+
+  .ta-gps h2 {
+    color: #fff;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: var(--space-3);
+  }
+
+  .ta-gps p {
+    color: rgba(255, 255, 255, 0.75);
+    line-height: 1.7;
+  }
+
+  .ta-num--light { color: #67e8f9; }
+  .ta-check-list--light { align-items: flex-start; }
+  .ta-check-list--light li { color: #fff; font-size: var(--text-base); }
+  .ta-check-list--light li::before { color: #67e8f9; }
+
+  /* ── Compare ────────────────────────────────────────────── */
+  .ta-compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-6);
+    max-width: 920px;
+    margin: 0 auto;
+  }
+
+  .ta-compare-col {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-8);
+  }
+
+  .ta-compare-col--us {
+    border: 1.5px solid var(--color-accent);
+    background: var(--color-accent-dim);
+  }
+
+  .ta-compare-col h3 {
+    font-size: var(--text-lg);
+    font-weight: 700;
+    margin-bottom: var(--space-4);
+  }
+
+  .ta-compare-col ol {
+    padding-left: var(--space-6);
+    color: var(--color-text-secondary);
+    font-size: var(--text-sm);
+    line-height: 1.7;
+  }
+
+  .ta-compare-col li { margin-bottom: var(--space-2); }
+
+  .ta-compare-sum {
+    margin-top: var(--space-4);
+    font-weight: 600;
+    font-size: var(--text-sm);
+    color: var(--color-text-primary);
+  }
+
+  /* ── FAQ ────────────────────────────────────────────────── */
+  .ta-faq { max-width: 760px; margin: 0 auto; }
+
+  .ta-faq details {
+    border-bottom: 1px solid var(--color-border);
+    padding: var(--space-4) 0;
+  }
+
+  .ta-faq summary {
+    font-weight: 600;
+    font-size: var(--text-base);
+    color: var(--color-text-primary);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  .ta-faq summary::-webkit-details-marker { display: none; }
+
+  .ta-faq summary::after {
+    content: '+';
+    color: var(--color-accent);
+    font-size: 1.5rem;
+    line-height: 1;
+  }
+
+  .ta-faq details[open] summary::after { content: '\2013'; }
+
+  .ta-faq details p {
+    color: var(--color-text-secondary);
+    font-size: var(--text-sm);
+    line-height: 1.7;
+    margin-top: var(--space-3);
+  }
+
+  /* ── Related ────────────────────────────────────────────── */
+  .ta-related {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-6);
+  }
+
+  .ta-related a {
+    display: block;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-6);
+    transition: border-color var(--duration-fast);
+  }
+
+  .ta-related a:hover { border-color: var(--color-accent); }
+
+  .ta-related small {
+    color: var(--color-accent);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: var(--text-xs);
+    letter-spacing: 0.06em;
+  }
+
+  .ta-related b {
+    display: block;
+    color: var(--color-text-primary);
+    font-size: var(--text-base);
+    margin-top: var(--space-1);
+  }
+
+  /* ── Responsive ─────────────────────────────────────────── */
+  @media (max-width: 860px) {
+    .ta-steps { grid-template-columns: 1fr 1fr; }
+    .ta-modes,
+    .ta-gps,
+    .ta-compare,
+    .ta-related { grid-template-columns: 1fr; }
+    .ta-gps { padding: var(--space-8) var(--space-6); }
+  }
+
+  @media (max-width: 480px) {
+    .ta-steps { grid-template-columns: 1fr; }
+    .container { padding: 0 var(--space-4); }
+  }
+</style>
