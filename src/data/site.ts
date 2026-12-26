@@ -8,4 +8,7 @@ export const site = {
   twitterHandle: '@accountium',
   email: 'office@myaccountium.com',
   appUrl: 'https://www.myaccountium.com/Account/SignIn',
+  // Web3Forms access key for the contact form (public by design: it only allows
+  // sending to the inbox it was created for). Empty = form falls back to mailto.
+  web3formsKey: '',
 };

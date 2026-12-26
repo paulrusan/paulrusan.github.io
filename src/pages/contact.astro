@@ -51,14 +51,18 @@ import { site } from '../data/site';
       <div class="contact-form-wrap">
         <form
           class="contact-form glass-card"
-          action={`mailto:${site.email}`}
-          method="post"
-          enctype="text/plain"
+          action="https://api.web3forms.com/submit"
+          method="POST"
           id="contact-form"
           data-email={site.email}
           novalidate
         >
           <h2 class="form-heading">Send us a message</h2>
+
+          <input type="hidden" name="access_key" value={site.web3formsKey} />
+          <input type="hidden" name="subject" value="New message from accountium.io" />
+          <input type="hidden" name="from_name" value="Accountium website" />
+          <input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
           <div class="form-row">
             <div class="field">
@@ -97,8 +101,8 @@ import { site } from '../data/site';
           </div>
 
           <div class="field">
-            <label for="subject">How can we help? <span aria-hidden="true">*</span></label>
-            <select id="subject" name="subject" required>
+            <label for="topic">How can we help? <span aria-hidden="true">*</span></label>
+            <select id="topic" name="topic" required>
               <option value="" disabled selected>Select a topic</option>
               <option value="trial">Start a free trial</option>
               <option value="demo">Book a demo</option>
@@ -130,11 +134,13 @@ import { site } from '../data/site';
           <!-- Success state (shown via JS) -->
           <div id="form-success" class="form-success" hidden role="status" aria-live="polite">
             <span aria-hidden="true">✓</span>
-            <span>
-              Your email app should now be open with your message ready. Press send there to reach us.
-              Nothing opened? Email us at <a href={`mailto:${site.email}`}>{site.email}</a>.
-            </span>
+            <span id="form-success-text">Message sent! We'll get back to you shortly.</span>
           </div>
+
+          <p id="form-error" class="form-error" hidden role="alert">
+            Sorry, your message didn't go through. Please try again, or email us at
+            <a href={`mailto:${site.email}`}>{site.email}</a>.
+          </p>
 
           <p class="form-note">
             No spam. Your data is only used to respond to your inquiry.
@@ -147,35 +153,67 @@ import { site } from '../data/site';
 </BaseLayout>
 
 <script>
-  // GitHub Pages can't receive form posts, so the form opens the visitor's
-  // email app with a message to the office address, already filled in.
+  // Messages are sent through Web3Forms (GitHub Pages can't send email).
+  // Without an access key, the form opens the visitor's email app instead.
   const form = document.getElementById('contact-form') as HTMLFormElement;
   const success = document.getElementById('form-success') as HTMLElement;
+  const successText = document.getElementById('form-success-text') as HTMLElement;
+  const error = document.getElementById('form-error') as HTMLElement;
+  const submitBtn = form?.querySelector('button[type="submit"]') as HTMLButtonElement;
+  const btnLabel = submitBtn?.innerHTML;
 
-  form?.addEventListener('submit', (e) => {
+  form?.addEventListener('submit', async (e) => {
     e.preventDefault();
+    error.hidden = true;
     if (!form.reportValidity()) return;
 
     const data = new FormData(form);
     const get = (k: string) => String(data.get(k) ?? '').trim();
-    const topicSelect = form.querySelector('#subject') as HTMLSelectElement;
+    const topicSelect = form.querySelector('#topic') as HTMLSelectElement;
     const topic = topicSelect.selectedOptions[0]?.text ?? 'Website enquiry';
     const company = get('company');
-
     const subject = `${topic} — ${get('name')}${company ? ` (${company})` : ''}`;
-    const body = [
-      get('message'),
-      '',
-      '—',
-      `Name: ${get('name')}`,
-      `Email: ${get('email')}`,
-      ...(company ? [`Company: ${company}`] : []),
-      `Topic: ${topic}`,
-    ].join('\n');
 
-    window.location.href =
-      `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    success.hidden = false;
+    if (!get('access_key')) {
+      const body = [
+        get('message'),
+        '',
+        '—',
+        `Name: ${get('name')}`,
+        `Email: ${get('email')}`,
+        ...(company ? [`Company: ${company}`] : []),
+        `Topic: ${topic}`,
+      ].join('\n');
+      window.location.href =
+        `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      successText.textContent = 'Your email app should now be open with your message ready. Press send there to reach us.';
+      success.hidden = false;
+      return;
+    }
+
+    data.set('subject', `Website: ${subject}`);
+    data.set('topic', topic);
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending…';
+
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: data,
+        headers: { Accept: 'application/json' },
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || !result.success) throw new Error(result.message || response.statusText);
+
+      form.reset();
+      submitBtn.hidden = true;
+      success.hidden = false;
+    } catch {
+      error.hidden = false;
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = btnLabel;
+    }
   });
 </script>
 
@@ -345,6 +383,26 @@ import { site } from '../data/site';
   }
 
   .form-success[hidden] { display: none; }
+
+  .form-error {
+    color: #b91c1c;
+    font-size: var(--text-sm);
+    padding: var(--space-3) var(--space-4);
+    background: rgba(185, 28, 28, 0.06);
+    border: 1px solid rgba(185, 28, 28, 0.2);
+    border-radius: var(--radius-sm);
+  }
+
+  .form-error a { text-decoration: underline; }
+
+  .hp-field {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+  }
 
   .form-success a { text-decoration: underline; }
 

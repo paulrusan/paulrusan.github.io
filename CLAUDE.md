@@ -42,10 +42,10 @@ The FTP and Netlify/Vercel sections in `GUIDE-CC.md` are generic templates, not 
 
 ## Contact Form
 
-No form service. `src/pages/contact.astro` opens the visitor's email app with a message
-to `site.email` (from `src/data/site.ts`), with the subject and body filled in from the form.
-GitHub Pages can't receive form posts, so a hosted service such as Formspree would be needed
-to send messages without the email app.
+Uses Web3Forms. `src/pages/contact.astro` posts to `https://api.web3forms.com/submit` with the
+access key in `site.web3formsKey` (`src/data/site.ts`); the key is public by design and only
+sends to the inbox it was created for (office@myaccountium.com). If the key is empty, the form
+falls back to opening the visitor's email app with a prefilled message.
 
 ## Design Principles
 
