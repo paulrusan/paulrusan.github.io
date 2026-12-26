@@ -42,10 +42,10 @@ The FTP and Netlify/Vercel sections in `GUIDE-CC.md` are generic templates, not 
 
 ## Contact Form
 
-Uses Formspree. `src/pages/contact.astro` reads the form ID from the `PUBLIC_FORMSPREE_ID`
-environment variable at build time and falls back to the placeholder `YOUR_FORM_ID`.
-For production it must be set on the build step in `.github/workflows/deploy.yml`;
-as of 2026-12-18 it is not, so the live form posts to the placeholder.
+No form service. `src/pages/contact.astro` opens the visitor's email app with a message
+to `site.email` (from `src/data/site.ts`), with the subject and body filled in from the form.
+GitHub Pages can't receive form posts, so a hosted service such as Formspree would be needed
+to send messages without the email app.
 
 ## Design Principles
 
