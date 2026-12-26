@@ -67,12 +67,6 @@ const faqSchema = {
   <!-- ── Hero ──────────────────────────────────────────────── -->
   <section class="ta-hero" aria-label="Time and attendance software">
     <div class="container">
-      <nav class="ta-crumbs" aria-label="Breadcrumb">
-        <a href="/">Home</a> <span aria-hidden="true">&rsaquo;</span>
-        <a href="/payroll-software/">Payroll Software</a> <span aria-hidden="true">&rsaquo;</span>
-        <span aria-current="page">Time &amp; Attendance</span>
-      </nav>
-
       <div class="ta-hero-inner">
         <span class="section-label">Time &amp; attendance &middot; Part of Accountium Payroll</span>
         <h1>Time and attendance software<br /><span>that feeds straight into payroll</span></h1>
@@ -355,27 +349,12 @@ const faqSchema = {
 
   /* ── Hero ───────────────────────────────────────────────── */
   .ta-hero {
-    padding-top: calc(var(--header-height) + var(--space-8));
+    padding-top: calc(var(--header-height) + var(--space-16));
     padding-bottom: var(--space-16);
     background:
       radial-gradient(ellipse 70% 50% at 50% -5%, rgba(8, 145, 178, 0.07) 0%, transparent 60%),
       var(--color-bg);
   }
-
-  .ta-crumbs {
-    font-size: var(--text-sm);
-    color: var(--color-text-secondary);
-    margin-bottom: var(--space-8);
-  }
-
-  .ta-crumbs a {
-    color: var(--color-text-secondary);
-    transition: color var(--duration-fast);
-  }
-
-  .ta-crumbs a:hover { color: var(--color-accent); }
-  .ta-crumbs span { margin: 0 4px; }
-  .ta-crumbs [aria-current] { margin: 0; color: var(--color-text-primary); }
 
   .ta-hero-inner {
     max-width: 860px;
