@@ -10,5 +10,5 @@ export const site = {
   appUrl: 'https://www.myaccountium.com/Account/SignIn',
   // Web3Forms access key for the contact form (public by design: it only allows
   // sending to the inbox it was created for). Empty = form falls back to mailto.
-  web3formsKey: '',
+  web3formsKey: '9ea901c4-b9a9-462c-8ea1-c26c89192da2',
 };

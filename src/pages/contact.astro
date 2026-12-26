@@ -199,11 +199,11 @@ import { site } from '../data/site';
     try {
       const response = await fetch(form.action, {
         method: 'POST',
-        body: data,
-        headers: { Accept: 'application/json' },
+        body: JSON.stringify(Object.fromEntries(data)),
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       });
       const result = await response.json().catch(() => ({}));
-      if (!response.ok || !result.success) throw new Error(result.message || response.statusText);
+      if (!response.ok || result.success === false) throw new Error(result.message || response.statusText);
 
       form.reset();
       submitBtn.hidden = true;
