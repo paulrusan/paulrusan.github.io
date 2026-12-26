@@ -143,8 +143,47 @@ const faqSchema = {
     </div>
   </section>
 
+  <!-- ── Mobile clock-in ───────────────────────────────────── -->
+  <section class="ta-section ta-section--alt" aria-labelledby="mobile-heading">
+    <div class="container">
+      <div class="ta-center">
+        <h2 id="mobile-heading">Clocking in from a phone takes one tap</h2>
+        <p>Each employee gets a personal link by email — no app to install and no password to remember. It opens straight to today's shift.</p>
+      </div>
+      <ol class="ta-phones">
+        <li class="ta-phone">
+          <div class="ta-phone-frame">
+            <img src="/images/payroll/mobile-before.webp" width="720" height="1116" loading="lazy" decoding="async"
+                 alt="Accountium clock-in screen on a phone showing today's 9 AM to 5 PM shift, Clock In and Clock Out buttons, and the employee's current location" />
+          </div>
+          <span class="ta-phone-step">1</span>
+          <h3>Open the link</h3>
+          <p>Today's shift, start and end time, and where they are right now.</p>
+        </li>
+        <li class="ta-phone">
+          <div class="ta-phone-frame">
+            <img src="/images/payroll/mobile-clocked-in.webp" width="720" height="1116" loading="lazy" decoding="async"
+                 alt="Accountium phone screen after clocking in at 8:58 AM, marked 2 minutes early, with the location recorded" />
+          </div>
+          <span class="ta-phone-step">2</span>
+          <h3>Tap Clock In</h3>
+          <p>The time and location are recorded, and they see right away if they're early or late.</p>
+        </li>
+        <li class="ta-phone">
+          <div class="ta-phone-frame">
+            <img src="/images/payroll/mobile-clocked-out.webp" width="720" height="1116" loading="lazy" decoding="async"
+                 alt="Accountium phone screen after the shift with clock-in at 8:58 AM and clock-out at 5:00 PM, both marked on time" />
+          </div>
+          <span class="ta-phone-step">3</span>
+          <h3>Tap Clock Out</h3>
+          <p>The shift is complete and lands on your attendance board, ready to approve.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
   <!-- ── Daily records ─────────────────────────────────────── -->
-  <section class="ta-section ta-section--alt">
+  <section class="ta-section">
     <div class="container">
       <div class="ta-row">
         <div class="ta-body">
@@ -170,7 +209,7 @@ const faqSchema = {
   </section>
 
   <!-- ── Flags ─────────────────────────────────────────────── -->
-  <section class="ta-section">
+  <section class="ta-section ta-section--alt">
     <div class="container">
       <div class="ta-row">
         <div class="ta-body">
@@ -196,7 +235,7 @@ const faqSchema = {
   </section>
 
   <!-- ── Your rules ────────────────────────────────────────── -->
-  <section class="ta-section ta-section--alt">
+  <section class="ta-section">
     <div class="container">
       <div class="ta-row">
         <div class="ta-body">
@@ -222,7 +261,7 @@ const faqSchema = {
   </section>
 
   <!-- ── Approve & pay ─────────────────────────────────────── -->
-  <section class="ta-section">
+  <section class="ta-section ta-section--alt">
     <div class="container">
       <div class="ta-row">
         <div class="ta-body">
@@ -249,7 +288,7 @@ const faqSchema = {
   </section>
 
   <!-- ── GPS clock-in ──────────────────────────────────────── -->
-  <section class="ta-section ta-section--alt" aria-labelledby="gps-heading">
+  <section class="ta-section" aria-labelledby="gps-heading">
     <div class="container">
       <div class="ta-gps">
         <div>
@@ -269,7 +308,7 @@ const faqSchema = {
   </section>
 
   <!-- ── Why inside payroll ────────────────────────────────── -->
-  <section class="ta-section" aria-labelledby="why-heading">
+  <section class="ta-section ta-section--alt" aria-labelledby="why-heading">
     <div class="container">
       <div class="ta-center">
         <h2 id="why-heading">Why attendance belongs inside payroll</h2>
@@ -303,7 +342,7 @@ const faqSchema = {
   </section>
 
   <!-- ── FAQ ───────────────────────────────────────────────── -->
-  <section class="ta-section ta-section--alt" aria-labelledby="faq-heading">
+  <section class="ta-section" aria-labelledby="faq-heading">
     <div class="container">
       <div class="ta-center"><h2 id="faq-heading">Common questions</h2></div>
       <div class="ta-faq">
@@ -318,7 +357,7 @@ const faqSchema = {
   </section>
 
   <!-- ── Related ───────────────────────────────────────────── -->
-  <section class="ta-section" aria-labelledby="related-heading">
+  <section class="ta-section ta-section--alt" aria-labelledby="related-heading">
     <div class="container">
       <div class="ta-center"><h2 id="related-heading">Explore more of Accountium Payroll</h2></div>
       <div class="ta-related">
@@ -605,6 +644,61 @@ const faqSchema = {
 
   .ta-mode .ta-check-list { align-items: flex-start; }
 
+  /* ── Phone screenshots ──────────────────────────────────── */
+  .ta-phones {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-8);
+  }
+
+  .ta-phone { text-align: center; }
+
+  .ta-phone-frame {
+    background: var(--color-text-primary);
+    border-radius: 38px;
+    padding: 12px;
+    box-shadow: var(--shadow-md);
+    max-width: 280px;
+    margin: 0 auto;
+  }
+
+  .ta-phone-frame img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 28px;
+  }
+
+  .ta-phone-step {
+    display: inline-flex;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    color: #fff;
+    font-weight: 700;
+    font-size: var(--text-sm);
+    align-items: center;
+    justify-content: center;
+    margin-top: var(--space-6);
+  }
+
+  .ta-phone h3 {
+    font-size: var(--text-lg);
+    font-weight: 700;
+    margin: var(--space-3) 0 var(--space-2);
+  }
+
+  .ta-phone p {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+    max-width: 280px;
+    margin: 0 auto;
+  }
+
   /* ── GPS ────────────────────────────────────────────────── */
   .ta-gps {
     display: grid;
@@ -754,6 +848,7 @@ const faqSchema = {
     .ta-gps,
     .ta-compare,
     .ta-related { grid-template-columns: 1fr; }
+    .ta-phones { grid-template-columns: 1fr; max-width: 320px; margin: 0 auto; gap: var(--space-12); }
     .ta-gps { padding: var(--space-8) var(--space-6); }
   }
 
